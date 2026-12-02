@@ -1,34 +1,29 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Beeldmerk: een huis dat uit gereedschap bestaat, overgetekend van het
- * aangeleverde logo.
+ * Beeldmerk: het logo van het visitekaartje, vlak overgetekend.
  *
- * Opbouw, van achter naar voren:
+ * Het origineel is een 3D-mockup met chroomglans; hier is alles één inktkleur met
+ * azuur voor de ramen en de zwaai, zodat het op papier én op donker werkt. De
+ * verhoudingen komen van het kaartje: een breed, laag huis waar de werktuigen
+ * buitenuit steken.
  *
- * - Dak: één band van 12 dik die bij de nok in een scherpe punt samenkomt. De
- *   einden steken links en rechts over de muur heen; de buttdop snijdt ze loodrecht
- *   op de daklijn af, zodat ze schuin weglopen zoals op het origineel.
- * - Twee muurdelen van 9 dik, iets dunner dan het dak. Ze beginnen onder het dak
- *   en stoppen bij de moersleutel, zodat die de onderkant van het huis is.
- * - Ramen: 2 × 2 blauwe vierkanten van 15 met 4 ertussen, boven in de muur. Dit is
- *   het enige stuk kleur in het merk; de rest volgt `tone`, zodat het logo op papier
- *   én op donker werkt.
- * - De moersleutel onderaan: een schacht van 10 dik over vrijwel de volle breedte,
- *   links een dichte vierkante kop en rechts een open ring (C-vorm, gat naar
- *   rechts). Getekend als streek: een dichte kop wordt op 38 px een klodder, een
- *   open ring leest als steeksleutel.
- * - Verfroller linksboven: een afgeronde cilinder van 54 × 19, 42° omhoog gekanteld
- *   (de kop wijst naar rechtsboven, zoals op het origineel), met een korte beugel
- *   die in de dakvoet verdwijnt.
- * - Troffel rechts: steel van 8 dik met een ronde kop, en een ruitvormig blad van
- *   28 × 52 dat naar beneden wijst en binnen de muren blijft. De steel kruist het
- *   dak; hij valt daar samen met de band in plaats van er een keep in te snijden.
+ * - Dak: band van 10 met een scherpe nok, einden loodrecht afgesneden en een
+ *   stuk over de muur heen.
+ * - Muren: 7 dik, van onder het dak tot op de moersleutel.
+ * - Ramen: 2 × 2 azuren vierkanten van 17 met 3 ertussen (het enige kleurblok in
+ *   de gevel).
+ * - Verfroller linksboven: cilinder van 58 × 22, 45° omhoog gekanteld, met een
+ *   beugel naar het handvat. Dat handvat eindigt in een ronde knop met een gat —
+ *   op het kaartje het ophanggat van de roller.
+ * - Troffel rechts: een steel met een gat in de puntige greep, en een
+ *   ruitvormig blad van 42 × 60 dat naar beneden wijst en binnen de muren blijft.
+ * - Moersleutel onderaan: twee rails met een smalle groef ertussen, links een
+ *   dichte kop met een gat, rechts een open ring met het gat naar rechts.
+ * - Zwaai: de azuren streek onder het huis, van links naar rechts smaller
+ *   uitlopend, zoals op het visitekaartje.
  *
- * Alles is vlak en waterpas getekend: het origineel is een 3D-mockup met
- * metaalglans en slagschaduw, en die glans verdwijnt toch op 38 px. De viewBox is
- * het kader van de tekening zelf (210 × 144), dus de maten hieronder zijn de
- * maten van de vorm.
+ * De viewBox is 210 × 176; de maten hieronder zijn de maten van de vorm zelf.
  */
 export function LogoMark({
   className,
@@ -43,8 +38,8 @@ export function LogoMark({
   return (
     <svg
       width={size}
-      height={(size * 144) / 210}
-      viewBox="0 0 210 144"
+      height={(size * 176) / 210}
+      viewBox="0 0 210 176"
       fill="none"
       aria-hidden
       focusable="false"
@@ -52,59 +47,79 @@ export function LogoMark({
     >
       {/* dak en muren */}
       <g stroke={ink} strokeLinejoin="miter" strokeLinecap="butt" fill="none">
-        <path d="M22 94 L105 28 L188 94" strokeWidth={12} />
-        <path d="M48 78 V124" strokeWidth={9} />
-        <path d="M162 78 V126" strokeWidth={9} />
+        <path d="M12 88 L104 20 L196 88" strokeWidth={10} />
+        <path d="M38 74 V148" strokeWidth={7} />
+        <path d="M168 76 V132" strokeWidth={7} />
       </g>
 
-      {/* troffel: steel over het dak, blad als ruit binnen de muren */}
+      {/* troffel: greep met ophanggat, steel over het dak, blad als ruit */}
       <path
-        d="M172 36 L146 62"
+        d="M148 22 L163 46"
         stroke={ink}
-        strokeWidth={8}
+        strokeWidth={12}
         strokeLinecap="round"
         fill="none"
       />
-      <path d="M142 64 L156 90 L142 116 L128 90 Z" fill={ink} />
+      <circle cx="151" cy="25" r="4.2" stroke={ink} strokeWidth={3.2} fill="none" />
+      <path
+        d="M161 47 L147 70"
+        stroke={ink}
+        strokeWidth={6.5}
+        strokeLinecap="round"
+        fill="none"
+      />
+      <path d="M146 66 L171 88 L151 126 L129 93 Z" fill={ink} />
 
-      {/* moersleutel: vierkante kop links, open ring rechts */}
+      {/* moersleutel: rails met groef, kophuis links, open ring rechts */}
       <g fill={ink}>
-        <rect x="30" y="116" width="22" height="20" rx="4" />
-        <rect x="46" y="121" width="104" height="10" />
+        <rect x="58" y="136" width="102" height="8" />
+        <rect x="58" y="145" width="102" height="8" />
       </g>
       <path
-        d="M175.26 131.5 A13 13 0 1 1 175.26 118.5"
+        fillRule="evenodd"
+        fill={ink}
+        d="M45 131 H58 a5 5 0 0 1 5 5 V151 a5 5 0 0 1-5 5 H45 a5 5 0 0 1-5-5 V136 a5 5 0 0 1 5-5 Z M50 133.6 a3.4 3.4 0 1 0 0 6.8 a3.4 3.4 0 0 0 0-6.8 Z"
+      />
+      <path
+        d="M180.6 152.6 A12.5 12.5 0 1 1 180.6 139.4"
         stroke={ink}
-        strokeWidth={9}
+        strokeWidth={8.5}
         strokeLinecap="butt"
         fill="none"
       />
 
-      {/* ramen: het enige kleuraccent */}
+      {/* de azuren zwaai onder het huis */}
+      <path
+        fill="var(--color-azure)"
+        d="M12 146 C50 168 122 171 182 150 L184 158 C122 176 48 172 10 152 Z"
+      />
+
+      {/* ramen */}
       <g fill="var(--color-azure)">
-        <rect x="88" y="58" width="15" height="15" rx="2" />
-        <rect x="107" y="58" width="15" height="15" rx="2" />
-        <rect x="88" y="77" width="15" height="15" rx="2" />
-        <rect x="107" y="77" width="15" height="15" rx="2" />
+        <rect x="87" y="68" width="17" height="17" rx="2.5" />
+        <rect x="107" y="68" width="17" height="17" rx="2.5" />
+        <rect x="87" y="88" width="17" height="17" rx="2.5" />
+        <rect x="107" y="88" width="17" height="17" rx="2.5" />
       </g>
 
-      {/* verfroller met beugel, linksboven over het dak */}
+      {/* verfroller met beugel en handvat, linksboven over het dak */}
       <rect
-        x="20"
-        y="30"
-        width="54"
-        height="19"
-        rx="8.5"
+        x="5"
+        y="18.5"
+        width="58"
+        height="22"
+        rx="10.5"
         fill={ink}
-        transform="rotate(-42 47 39.5)"
+        transform="rotate(-45 34 29.5)"
       />
       <path
-        d="M50 42 L64 58"
+        d="M47 42 L56 56"
         stroke={ink}
-        strokeWidth={8}
+        strokeWidth={9}
         strokeLinecap="round"
         fill="none"
       />
+      <circle cx="62" cy="67" r="8.5" stroke={ink} strokeWidth={6} fill="none" />
     </svg>
   );
 }

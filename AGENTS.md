@@ -214,19 +214,19 @@ vangnet-timer. Zo blijft de pagina leesbaar als JS niet laadt.
   h1 ≤ 72 px, h2 ≤ 48 px, kaarttekst 15 px, labels ≥ 12 px; sectiepadding op de
   4-punts schaal (`sm/md/lg` in `components/ui/section.tsx`). Kleine tekst niet
   lichter dan `text-paper/65` op donker en `text-muted` op papier.
-- **Logo**: een huis dat uit gereedschap bestaat, overgetekend van het
-  aangeleverde logo (`components/brand/logo.tsx`, viewBox 210 × 144). Details die
-  moeten blijven: het dak is één band van 12 dik met een scherpe nok die links en
-  rechts over de muur heen steekt, de twee muurdelen zijn 9 dik en beginnen onder
-  het dak, de moersleutel is de onderkant van het huis (schacht van 10, links een
-  dichte vierkante kop, rechts een open ring met het gat naar rechts — als streek,
-  want een dichte bek wordt op 38 px een klodder), de verfroller hangt 42° omhoog
-  gekanteld linksboven met zijn beugel in de dakvoet, en de troffel steekt rechts
-  over het dak met een steel met ronde kop en een ruitvormig blad dat naar beneden
-  wijst en binnen de muren blijft. De ramen zijn 2 × 2 blauwe
-  vierkanten van 15 (`--color-azure`) en het enige stuk kleur in het merk; al het andere
-  volgt `tone`. Het origineel is een 3D-mockup met metaalglans; hier is alles vlak
-  en waterpas. Woordmerk staat in kapitalen (`PERFECT HOUSE`, DM Sans 600, 12 px
+- **Logo**: het huis van gereedschap van het visitekaartje, vlak overgetekend op
+  de verhoudingen van die foto (`components/brand/logo.tsx`, viewBox 210 × 176).
+  Details die moeten blijven: het dak is één band van 10 met een scherpe nok die
+  links en rechts over de muur heen steekt, de twee muurdelen zijn 7 dik en beginnen
+  onder het dak, de moersleutel is de onderkant van het huis (twee rails van 8 met
+  een smalle groef, links een dichte kop met een ophanggat, rechts een open ring met
+  het gat naar rechts), de verfroller hangt 45° omhoog gekanteld linksboven en zijn
+  beugel eindigt in een ronde knop met een gat, en de troffel heeft rechts een
+  puntige greep met een gat en een ruitvormig blad van 42 × 60 dat naar beneden
+  wijst en binnen de muren blijft. De ramen zijn 2 × 2 blauwe vierkanten van 17
+  (`--color-azure`); de azuren zwaai onder het huis is het tweede kleurstuk. Al het
+  andere volgt `tone`. Het origineel is een 3D-mockup met metaalglans; hier is alles
+  vlak en waterpas. Woordmerk staat in kapitalen (`PERFECT HOUSE`, DM Sans 600, 12 px
   in de header); daaronder per taal de tagline uit `lib/i18n/dict/common.ts`
   (`logoTagline`). Het woordmerk volgt `tone`, dus inkt op papier en papier op
   donker.
