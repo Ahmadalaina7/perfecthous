@@ -218,12 +218,13 @@ vangnet-timer. Zo blijft de pagina leesbaar als JS niet laadt.
   aangeleverde logo (`components/brand/logo.tsx`, viewBox 210 × 144). Details die
   moeten blijven: het dak is één band van 12 dik met een scherpe nok die links en
   rechts over de muur heen steekt, de twee muurdelen zijn 9 dik en beginnen onder
-  het dak, de moersleutel is de onderkant van het huis (lange schacht, bek met twee
-  tanden open naar rechts — als streek, want een dichte kop wordt op 38 px een
-  klodder), de verfroller hangt 24° gekanteld linksboven over de dakvoet, en de
-  troffel steekt rechts over het dak met een steel met ronde kop en een blad dat
-  naar beneden wijst en binnen de muren blijft. De ramen zijn 2 × 2 blauwe
-  vierkanten (`--color-azure`) en het enige stuk kleur in het merk; al het andere
+  het dak, de moersleutel is de onderkant van het huis (schacht van 10, links een
+  dichte vierkante kop, rechts een open ring met het gat naar rechts — als streek,
+  want een dichte bek wordt op 38 px een klodder), de verfroller hangt 42° omhoog
+  gekanteld linksboven met zijn beugel in de dakvoet, en de troffel steekt rechts
+  over het dak met een steel met ronde kop en een ruitvormig blad dat naar beneden
+  wijst en binnen de muren blijft. De ramen zijn 2 × 2 blauwe
+  vierkanten van 15 (`--color-azure`) en het enige stuk kleur in het merk; al het andere
   volgt `tone`. Het origineel is een 3D-mockup met metaalglans; hier is alles vlak
   en waterpas. Woordmerk staat in kapitalen (`PERFECT HOUSE`, DM Sans 600, 12 px
   in de header); daaronder per taal de tagline uit `lib/i18n/dict/common.ts`
