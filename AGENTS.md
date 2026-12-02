@@ -310,7 +310,16 @@ app niet starten. Daarom staat er een statische momentopname in `plesk-site/`
 (`npm run snapshot`) en een `.htaccess` in de repo-root die elke aanvraag
 daarheen stuurt. Een `git pull` is dan genoeg; de document root hoeft niet
 verzet en de broncode blijft buiten bereik. Formulieren en `/admin` werken in die
-versie niet. `NEXT_PUBLIC_*` wordt bij de build ingebakken, dus env eerst goed
+versie niet.
+
+Die momentopname laadt de **client-runtime van Next niet**: zonder server is er
+geen RSC-stream, en dan stopt React met "Connection closed" (#412) en zet Next
+zijn foutscherm over de pagina — de bezoeker ziet niets, terwijl de HTML en CSS
+er wel staan. `stripRuntime` in `scripts/make-static-snapshot.cjs` haalt daarom
+de chunk-scripts en de inline payload eruit; alle tekst, beelden en opmaak zijn
+al server-gerenderd. Wat overblijft is `snapshot-notice.js` (volledige
+pagina-ladingen, formulierwaarschuwing) en `<details>` voor de menu's. Zet de
+runtime dus niet terug "omdat het hoort": eerst een echte server, dan pas JS. `NEXT_PUBLIC_*` wordt bij de build ingebakken, dus env eerst goed
 zetten, dan `npm ci && npx prisma db push && npm run db:seed && npm run build`.
 De volledige handleiding met checklist staat in `DEPLOY.md`.
 

@@ -33,7 +33,7 @@ starten: Plesk start Node via Phusion Passenger, en dat werkt alleen onder
 nginx/Apache. Geen codefout, geen instelling die je zelf kunt omzetten.
 
 Daarvoor staat er een kant-en-klare statische kopie in de repo: `plesk-site/`.
-Die map bevat 93 pagina's met alle CSS, JS en afbeeldingen, en heeft geen Node,
+Die map bevat 93 pagina's met alle CSS en afbeeldingen, en heeft geen Node,
 npm of database nodig.
 
 **Je hoeft niets in te stellen.** De `.htaccess` in de hoofdmap van de repo
@@ -66,7 +66,15 @@ Werkt de hosting met nginx in plaats van Apache/LiteSpeed, dan wordt een
 - **formulieren versturen niets**; er is geen server. Bezoekers krijgen een
   melding met het telefoonnummer en WhatsApp;
 - **`/admin` werkt niet**; beheer hoort bij de Node-versie;
-- **inhoud staat vast** op het moment van de momentopname.
+- **inhoud staat vast** op het moment van de momentopname;
+- **de client-runtime van Next laadt niet.** Zonder server is er geen
+  RSC-stream; React stopt dan met "Connection closed" en Next zet zijn
+  foutscherm over de pagina. Daarom haalt `stripRuntime` in
+  `scripts/make-static-snapshot.cjs` die runtime uit de pagina's. Het mobiele
+  menu en de formuliermelding komen uit `deploy/plesk/snapshot-notice.js`, de
+  keuzemenu's zijn `<details>`. Wat React-animatie was (cookiebanner,
+  scroll-effecten) vervalt; de inhoud staat er volledig en is zonder JS te
+  lezen.
 
 Daarom staat er een `robots.txt` met `Disallow: /` in, zodat de voorbeeldversie
 niet in Google komt. Wordt dit de echte site, haal die regel dan weg.

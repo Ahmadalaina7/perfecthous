@@ -1,10 +1,15 @@
-/* Statische momentopname: de site is echt, maar er is geen server.
-   - Na hydratie zet next/image de optimizer-URL terug; die bestaat statisch
-     niet, dus we zetten hem meteen weer op het originele bestand.
-   - Navigatie gaat met een volledige pagina-lading: de RSC-payload bestaat
-     niet, dus de router van Next kan geen pagina's inladen.
+/* Statische momentopname van de site: de inhoud is echt, maar er is geen
+   server en de client-runtime van Next is uit de pagina's gehaald (zie
+   `stripRuntime` in scripts/make-static-snapshot.cjs).
+   - Zonder runtime is er geen hydratie; de HTML en CSS zijn de site.
+   - Het mobiele menu komt in de app pas bij een klik in de DOM. Hier bouwen we
+     het uit het hoofdmenu dat al in de header staat.
+   - Navigatie gaat met een volledige pagina-lading; er is geen router.
+   - Mocht er ergens toch een optimizer-URL van next/image opduiken, dan zetten
+     we hem terug op het originele bestand.
    - Formulieren kunnen niets versturen; dat zeggen we eerlijk. */
 (function () {
+  /* ---------- beelden ---------- */
   function plain(value) {
     var prefix = "/_next/image?url=";
     var text = value || "";
@@ -56,6 +61,7 @@
     attributeFilter: ["src", "srcset"],
   });
 
+  /* ---------- navigatie: altijd een volledige pagina ---------- */
   document.addEventListener(
     "click",
     function (event) {
@@ -80,6 +86,72 @@
     true
   );
 
+  /* ---------- mobiel menu ----------
+     De knop in de header verwijst met aria-controls naar #mobile-menu, dat in
+     de app pas bij een klik wordt gerenderd. Hier klonen we het hoofdmenu (dat
+     op mobiel alleen met CSS verborgen is) in een paneel onder de header. */
+  function mobileMenu() {
+    var toggle = document.querySelector('button[aria-controls="mobile-menu"]');
+    if (!toggle || document.getElementById("mobile-menu")) return;
+    var header = toggle.closest("header");
+    if (!header) return;
+    var nav = header.querySelector("nav[aria-label]");
+    var list = nav && nav.querySelector("ul");
+    if (!list) return;
+
+    var panel = document.createElement("div");
+    panel.id = "mobile-menu";
+    panel.className = "border-t border-paper-line bg-paper lg:hidden";
+    panel.hidden = true;
+
+    var box = document.createElement("div");
+    box.className = "container-page py-5";
+
+    var cloned = list.cloneNode(true);
+    cloned.className = "divide-y divide-paper-line";
+    box.appendChild(cloned);
+
+    var actions = document.createElement("div");
+    actions.className = "mt-5 grid gap-2.5";
+    ["/offerte", "tel:"].forEach(function (needle) {
+      var source = header.querySelector(needle === "tel:" ? 'a[href^="tel:"]' : 'a[href*="' + needle + '"]');
+      if (!source) return;
+      var link = source.cloneNode(true);
+      // De knop in de header is op mobiel verborgen met `hidden sm:inline-flex`;
+      // die twee klassen moeten eraf, de rest van de knopstijl blijft staan.
+      link.className = source.className
+        .split(/\s+/)
+        .filter(function (name) {
+          return name !== "hidden" && name !== "sm:inline-flex";
+        })
+        .concat("w-full")
+        .join(" ");
+      actions.appendChild(link);
+    });
+    if (actions.children.length) box.appendChild(actions);
+
+    panel.appendChild(box);
+    header.appendChild(panel);
+
+    function setOpen(open) {
+      panel.hidden = !open;
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    toggle.addEventListener("click", function (event) {
+      event.preventDefault();
+      setOpen(panel.hidden);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !panel.hidden) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+  mobileMenu();
+
+  /* ---------- formulieren ---------- */
   var message =
     "Dit is een voorbeeldversie van de site: het formulier verstuurt niets. Bel of stuur WhatsApp voor een offerte.";
   function banner() {
@@ -95,7 +167,9 @@
     close.style.cssText =
       "position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);background:none;" +
       "border:0;color:inherit;font-size:20px;line-height:1;cursor:pointer;padding:4px 8px;";
-    close.onclick = function () { bar.remove(); };
+    close.onclick = function () {
+      bar.remove();
+    };
     bar.appendChild(close);
     document.body.appendChild(bar);
   }
