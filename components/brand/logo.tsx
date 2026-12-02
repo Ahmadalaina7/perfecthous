@@ -1,38 +1,34 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Beeldmerk, overgetekend van het aangeleverde logo. De viewBox is het gemeten
- * kader van het origineel (231 × 220), zodat alle maten hieronder letterlijk de
- * gemeten pixels zijn: geen omrekenen, geen oogwerk.
+ * Beeldmerk: een huis dat uit gereedschap bestaat, overgetekend van het
+ * aangeleverde logo.
  *
- * Opbouw:
+ * Opbouw, van achter naar voren:
  *
- * - Dak: een band van 18 dik met twee schuine randen van 36° die in een scherpe
- *   nok samenkomen. De einden zijn geen rechte afsnijdingen maar lopen toe: de
- *   bovenrand loopt door tot de punt, de onderrand stopt 20 eenheden eerder en
- *   gaat vandaar schuin omhoog naar die punt. Daardoor krijgt elk einde de
- *   puntige "beek" van het origineel.
- * - Schoorsteen: een korte rechtopstaande balk die in het dak verdwijnt, recht
- *   boven de rechterstijl van de H. Zijn bovenkant ligt 15 eenheden onder de
- *   nok, dus hij komt maar een stukje boven het dak uit.
- * - P: stijl met een scherpe hoek linksboven, een bovenbalk die met een ruime
- *   bocht naar de gedeelde middenstijl loopt (buitenradius 35,5 vanaf x = 91,
- *   binnenhoek 16,5). Die ruime bocht is wat de kom van het origineel zijn
- *   volle, ronde schouder geeft; een krappere bocht maakt hem te vierkant.
- * - H: de rechterstijl van de P is meteen de linkerstijl van de H en loopt
- *   bovenin over in die bocht, dus er steekt geen blokje boven de schouder uit.
- *   De rechterstijl van de H loopt wel tot de kapitaalhoogte, waardoor de H
- *   even hoog is als de P (het detail dat op het origineel opvalt).
- * - De onderkant van de P-kom en de dwarsbalk van de H zijn één doorlopende
- *   lijn, iets onder het midden van de letters; die balk begint bij de
- *   binnenkant van de P-stijl, niet bij de buitenkant.
+ * - Dak: één band van 12 dik die bij de nok in een scherpe punt samenkomt en
+ *   links en rechts over de muur heen steekt (overstek). De einden zijn recht
+ *   afgesneden met een buttdop: een schuine punt zoals op het origineel wordt op
+ *   38 px een rafelige stip, een rechte snede blijft staan.
+ * - Twee muurdelen van 9 dik, iets dunner dan het dak. Ze beginnen onder het
+ *   dak en stoppen bij de moersleutel, zodat die de onderkant van het huis is.
+ * - Ramen: 2 × 2 blauwe vierkanten met een kleine afronding, precies in het
+ *   midden van de muur. Dit is het enige stuk kleur in het merk; de rest volgt
+ *   `tone`, zodat het logo op papier én op donker werkt.
+ * - De moersleutel onderaan: een lange schacht met twee korte tanden die naar
+ *   rechts openen. Getekend als streek, niet als vlak — op klein formaat is een
+ *   dichte kop een klodder, twee tanden lezen als een steeksleutel.
+ * - Verfroller linksboven: een afgeronde cilinder van 46 × 18, 24° gekanteld,
+ *   met een korte beugel naar de dakvoet. Hij steekt boven het dak uit, zoals
+ *   op het origineel.
+ * - Troffel rechts: steel van 7 dik met een ronde kop, en een bladvormige driehoek
+ *   die naar beneden wijst. De punt blijft binnen de muren; steekt hij door de
+ *   muur, dan leest de troffel als een punt van het dak.
  *
- * De letters zijn gevulde vlakken op de gemeten maten: de verticale stijlen
- * zijn 21,5 breed, de horizontale balken 18 — dat verschil zit echt in het
- * origineel (dwars over een stijl zie je de volle breedte, dwars over een balk
- * een smallere band). Tekenen met één lijndikte zou de balken te zwaar maken.
- * De dunne donkere naadjes in het aangeleverde beeld zijn bevelschaduw van de
- * 3D-mockup; hier is alles vlak en verbonden getekend.
+ * Alles is vlak en waterpas getekend: het origineel is een 3D-mockup met
+ * metaalglans en slagschaduw, en die glans verdwijnt toch op 38 px. De viewBox is
+ * het kader van de tekening zelf (210 × 144), dus de maten hieronder zijn de
+ * maten van de vorm.
  */
 export function LogoMark({
   className,
@@ -43,42 +39,66 @@ export function LogoMark({
   tone?: "ink" | "paper";
   size?: number;
 }) {
-  // Messing, maar op papier een tint donkerder: b8924a haalt daar geen
-  // leesbaar contrast, 8a6b2f wel.
-  const line = tone === "paper" ? "#b8924a" : "#8a6b2f";
+  const ink = tone === "paper" ? "var(--color-paper)" : "var(--color-ink)";
   return (
     <svg
       width={size}
-      height={(size * 220) / 231}
-      viewBox="0 0 231 220"
+      height={(size * 144) / 210}
+      viewBox="0 0 210 144"
       fill="none"
       aria-hidden
       focusable="false"
       className={cn("shrink-0", className)}
     >
-      {/* schoorsteen, recht boven de rechterstijl van de H; de voet verdwijnt in het dak */}
-      <path d="M175 15h18v47h-18z" fill={line} />
-      {/* dak: 36°, scherpe nok, einden lopend naar een punt. Elk einde heeft
-          eerst een kort recht facet (0 → 3,5) en loopt daarna met een zwakke
-          helling naar de onderrand — zo puntig is het in het origineel. */}
-      <path
-        d="M0 83V86.5L16 91L114.5 22.2L214 91L230 86.5V83L114.5 0Z"
-        fill={line}
+      {/* dak en muren */}
+      <g stroke={ink} strokeLinejoin="miter" strokeLinecap="butt" fill="none">
+        <path d="M26 100 L112 30 L196 92" strokeWidth={12} />
+        <path d="M52 84 V128" strokeWidth={9} />
+        <path d="M162 72 V120" strokeWidth={9} />
+      </g>
+
+      {/* moersleutel: schacht over de volle breedte, bek open naar rechts */}
+      <g stroke={ink} strokeLinecap="round" fill="none">
+        <path d="M44 126 H156" strokeWidth={8} />
+        <path d="M156 121 L172 114" strokeWidth={7} />
+        <path d="M156 131 L172 138" strokeWidth={7} />
+      </g>
+
+      {/* ramen: het enige kleuraccent */}
+      <g fill="var(--color-azure)">
+        <rect x="96" y="66" width="13" height="13" rx="2" />
+        <rect x="112" y="66" width="13" height="13" rx="2" />
+        <rect x="96" y="82" width="13" height="13" rx="2" />
+        <rect x="112" y="82" width="13" height="13" rx="2" />
+      </g>
+
+      {/* verfroller met beugel, linksboven over het dak */}
+      <rect
+        x="14"
+        y="13"
+        width="46"
+        height="18"
+        rx="7"
+        fill={ink}
+        transform="rotate(24 37 22)"
       />
-      {/* P met de gedeelde middenstijl: buitenom van de kapitaalhoogte langs de
-          bocht naar de basis, met een uitsparing tussen de stijl en die
-          middenstijl. De kom is een gat (evenodd). */}
       <path
-        fillRule="evenodd"
-        fill={line}
-        d="M34.5 91H91A35.5 35.5 0 0 1 126.5 126.5V218.5H105V165.5H56V218.5H34.5Z M56 109H88.5A16.5 16.5 0 0 1 105 125.5V147.5H56Z"
+        d="M54 36 L73 58"
+        stroke={ink}
+        strokeWidth={7}
+        strokeLinecap="round"
+        fill="none"
       />
-      {/* dwarsbalk: onderkant van de P-kom én dwarsbalk van de H in één lijn.
-          Hij begint bij de binnenkant van de P-stijl, niet bij de buitenkant:
-          in het origineel blijft de stijl daar een doorlopende verticale lijn. */}
-      <path d="M64.5 147.5H196.5V165.5H64.5Z" fill={line} />
-      {/* H: rechterstijl, tot dezelfde kapitaalhoogte als de P */}
-      <path d="M175 91H196.5V218.5H175Z" fill={line} />
+
+      {/* troffel, rechts over het dak */}
+      <path
+        d="M176 26 L153 62"
+        stroke={ink}
+        strokeWidth={7}
+        strokeLinecap="round"
+        fill="none"
+      />
+      <path d="M152 64 L132 106 L164 86 Z" fill={ink} />
     </svg>
   );
 }
@@ -112,7 +132,7 @@ export function Logo({
             tone === "paper" ? "text-paper" : "text-ink",
           )}
         >
-          Perfecte Huis
+          Perfect House
         </span>
         {showTagline && (
           <span

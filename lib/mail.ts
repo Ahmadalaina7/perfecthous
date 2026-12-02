@@ -9,7 +9,8 @@ import type { Locale } from "@/lib/i18n/config";
  */
 
 const apiKey = process.env.RESEND_API_KEY?.trim();
-const from = process.env.MAIL_FROM?.trim() || `${site.name} <offerte@perfecthous.nl>`;
+const from =
+  process.env.MAIL_FROM?.trim() || `${site.name} <perfecthous936e@gmail.com>`;
 const to = process.env.MAIL_TO?.trim() || site.email;
 
 const resend = apiKey ? new Resend(apiKey) : null;
