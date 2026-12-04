@@ -1,29 +1,21 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Beeldmerk: het logo van het visitekaartje, vlak overgetekend.
+ * Beeldmerk: het huis van gereedschap van het visitekaartje, maar uitgevoerd als
+ * een strak pictogram in plaats van als natekening van de 3D-mockup.
  *
- * Het origineel is een 3D-mockup met chroomglans; hier is alles één inktkleur met
- * azuur voor de ramen en de zwaai, zodat het op papier én op donker werkt. De
- * verhoudingen komen van het kaartje: een breed, laag huis waar de werktuigen
- * buitenuit steken.
+ * Ontwerpregels die hieronder vastliggen:
  *
- * - Dak: band van 10 met een scherpe nok, einden loodrecht afgesneden en een
- *   stuk over de muur heen.
- * - Muren: 7 dik, van onder het dak tot op de moersleutel.
- * - Ramen: 2 × 2 azuren vierkanten van 17 met 3 ertussen (het enige kleurblok in
- *   de gevel).
- * - Verfroller linksboven: cilinder van 58 × 22, 45° omhoog gekanteld, met een
- *   beugel naar het handvat. Dat handvat eindigt in een ronde knop met een gat —
- *   op het kaartje het ophanggat van de roller.
- * - Troffel rechts: een steel met een gat in de puntige greep, en een
- *   ruitvormig blad van 42 × 60 dat naar beneden wijst en binnen de muren blijft.
- * - Moersleutel onderaan: twee rails met een smalle groef ertussen, links een
- *   dichte kop met een gat, rechts een open ring met het gat naar rechts.
- * - Zwaai: de azuren streek onder het huis, van links naar rechts smaller
- *   uitlopend, zoals op het visitekaartje.
- *
- * De viewBox is 210 × 176; de maten hieronder zijn de maten van de vorm zelf.
+ * - Eén lijndikte voor de bouw: dak en muren zijn allebei 9. Daarbinnen zijn de
+ *   werktuigen iets lichter (5,5–9,5), zodat het huis altijd de hoofdvorm blijft.
+ * - Alles staat op dezelfde 4-punts maatvoering (viewBox 200 × 155) en is
+ *   symmetrisch om x = 95; de ramen zijn het enige kleurblok.
+ * - Geen micro-detail: geen groef in de sleutelschacht, geen ophanggaten, geen
+ *   schaduw. Die verdwijnen op 38 px en worden dan een grijze waas.
+ * - Werktuigen die het dak kruisen blijven doorlopen; er wordt niets uit het dak
+ *   gesneden, want zo'n keep leest op klein formaat als een breuk.
+ * - De azuren zwaai onder het huis is de enige decoratie: een dunne streek die
+ *   naar beide kanten uitloopt, zoals op het kaartje.
  */
 export function LogoMark({
   className,
@@ -38,8 +30,8 @@ export function LogoMark({
   return (
     <svg
       width={size}
-      height={(size * 176) / 210}
-      viewBox="0 0 210 176"
+      height={(size * 155) / 200}
+      viewBox="0 0 200 155"
       fill="none"
       aria-hidden
       focusable="false"
@@ -47,92 +39,86 @@ export function LogoMark({
     >
       {/* dak en muren */}
       <g stroke={ink} strokeLinejoin="miter" strokeLinecap="butt" fill="none">
-        <path d="M12 88 L104 20 L196 88" strokeWidth={10} />
-        <path d="M38 74 V148" strokeWidth={7} />
-        <path d="M168 76 V132" strokeWidth={7} />
+        <path d="M12 78 L95 14 L178 78" strokeWidth={9} />
+        <path d="M38 62 V132" strokeWidth={9} />
+        <path d="M152 62 V126" strokeWidth={9} />
       </g>
 
-      {/* troffel: greep met ophanggat, steel over het dak, blad als ruit */}
+      {/* troffel: greep boven het dak, steel, blad binnen de muren */}
       <path
-        d="M148 22 L163 46"
+        d="M143 18 L149 34"
         stroke={ink}
-        strokeWidth={12}
+        strokeWidth={11}
         strokeLinecap="round"
         fill="none"
       />
-      <circle cx="151" cy="25" r="4.2" stroke={ink} strokeWidth={3.2} fill="none" />
       <path
-        d="M161 47 L147 70"
+        d="M148 36 L133 56"
         stroke={ink}
-        strokeWidth={6.5}
+        strokeWidth={5.5}
         strokeLinecap="round"
         fill="none"
       />
-      <path d="M146 66 L171 88 L151 126 L129 93 Z" fill={ink} />
+      <path d="M129 58 L145 72 L134 100 L119 80 Z" fill={ink} />
 
-      {/* moersleutel: rails met groef, kophuis links, open ring rechts */}
-      <g fill={ink}>
-        <rect x="58" y="136" width="102" height="8" />
-        <rect x="58" y="145" width="102" height="8" />
-      </g>
+      {/* moersleutel: kophuis links, schacht, open ring rechts */}
+      <rect x="36" y="114" width="26" height="21" rx="4" fill={ink} />
+      <rect x="50" y="120" width="100" height="9" fill={ink} />
       <path
-        fillRule="evenodd"
-        fill={ink}
-        d="M45 131 H58 a5 5 0 0 1 5 5 V151 a5 5 0 0 1-5 5 H45 a5 5 0 0 1-5-5 V136 a5 5 0 0 1 5-5 Z M50 133.6 a3.4 3.4 0 1 0 0 6.8 a3.4 3.4 0 0 0 0-6.8 Z"
-      />
-      <path
-        d="M180.6 152.6 A12.5 12.5 0 1 1 180.6 139.4"
+        d="M171.6 131.9 A11 11 0 1 1 171.6 120.1"
         stroke={ink}
         strokeWidth={8.5}
         strokeLinecap="butt"
         fill="none"
       />
 
-      {/* de azuren zwaai onder het huis */}
-      <path
-        fill="var(--color-azure)"
-        d="M12 146 C50 168 122 171 182 150 L184 158 C122 176 48 172 10 152 Z"
-      />
-
       {/* ramen */}
       <g fill="var(--color-azure)">
-        <rect x="87" y="68" width="17" height="17" rx="2.5" />
-        <rect x="107" y="68" width="17" height="17" rx="2.5" />
-        <rect x="87" y="88" width="17" height="17" rx="2.5" />
-        <rect x="107" y="88" width="17" height="17" rx="2.5" />
+        <rect x="79" y="64" width="14" height="14" rx="1.5" />
+        <rect x="98" y="64" width="14" height="14" rx="1.5" />
+        <rect x="79" y="83" width="14" height="14" rx="1.5" />
+        <rect x="98" y="83" width="14" height="14" rx="1.5" />
       </g>
 
-      {/* verfroller met beugel en handvat, linksboven over het dak */}
+      {/* verfroller met beugel en knop, linksboven over het dak */}
       <rect
-        x="5"
-        y="18.5"
-        width="58"
-        height="22"
-        rx="10.5"
+        x="6"
+        y="16.5"
+        width="50"
+        height="17"
+        rx="8.5"
         fill={ink}
-        transform="rotate(-45 34 29.5)"
+        transform="rotate(-45 31 25)"
       />
       <path
-        d="M47 42 L56 56"
+        d="M43 37 L49 45"
         stroke={ink}
-        strokeWidth={9}
+        strokeWidth={6.5}
         strokeLinecap="round"
         fill="none"
       />
-      <circle cx="62" cy="67" r="8.5" stroke={ink} strokeWidth={6} fill="none" />
+      <circle cx="57" cy="58" r="6.5" stroke={ink} strokeWidth={5} fill="none" />
+
+      {/* de azuren zwaai onder het huis */}
+      <path
+        fill="var(--color-azure)"
+        d="M14 136 C54 148 120 149 168 136 L168 139.5 C120 152 54 151 14 139.5 Z"
+      />
     </svg>
   );
 }
 
 /**
  * Volledig logo: beeldmerk + woordmerk in kapitalen, zoals op het aangeleverde
- * logo. Het woordmerk is echte tekst (geen pad), dus het blijft scherp, staat in
- * de toegankelijke naam en kan per taal verschillen.
+ * logo. Woordmerk in DM Sans 600 met ruime letterafstand, daaronder de tagline in
+ * dezelfde kapitalen maar kleiner en met meer spatiëring, zodat er één tekstblok
+ * ontstaat. Het woordmerk is echte tekst (geen pad), dus het blijft scherp, staat
+ * in de toegankelijke naam en kan per taal verschillen.
  */
 export function Logo({
   tone = "ink",
   className,
-  markSize = 38,
+  markSize = 40,
   showTagline = true,
   tagline = "Bouw & installatie",
 }: {
@@ -144,12 +130,12 @@ export function Logo({
   tagline?: string;
 }) {
   return (
-    <span className={cn("flex items-center gap-2.5", className)}>
+    <span className={cn("flex items-center gap-3", className)}>
       <LogoMark tone={tone} size={markSize} />
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            "font-brand text-[0.75rem] font-semibold tracking-[0.02em] uppercase",
+            "font-brand text-[0.8125rem] font-semibold tracking-[0.07em] uppercase",
             tone === "paper" ? "text-paper" : "text-ink",
           )}
         >
@@ -158,8 +144,8 @@ export function Logo({
         {showTagline && (
           <span
             className={cn(
-              "mt-1.5 font-sans text-[0.6rem] font-medium tracking-[0.2em] uppercase",
-              tone === "paper" ? "text-paper/55" : "text-muted",
+              "mt-1.5 font-sans text-[0.5625rem] font-medium tracking-[0.22em] uppercase",
+              tone === "paper" ? "text-paper/60" : "text-muted",
             )}
           >
             {tagline}
