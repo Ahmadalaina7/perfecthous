@@ -121,8 +121,9 @@ een onderschrift of alt-tekst die het als sfeerbeeld benoemt ("Sfeerbeeld · …
 "eigen werk". Voeg nooit zomaar een stockfoto toe.
 
 **De nieuwste werkfoto's van de klant** (december 2026) staan in
-`public/images/werk/`: negentien foto's uit het WhatsApp-archief, gedraaid en op
-1600 px gebracht, met een kopie in `plesk-site/images/werk/`. Ze staan op
+`public/images/werk/`: negentien foto's uit het WhatsApp-archief, gedraaid en tot
+1600 px verkleind (kleiner bronmateriaal wordt niet opgeschaald), met een kopie in
+`plesk-site/images/werk/`. Ze staan op
 `/projecten` in de sectie "Meer werk in beeld" (2/3/4 tegels per rij, 4:3). De
 lijst en de alt-tekst per taal staan in `lib/werk-photos.ts`, de sectiekop in
 `lib/i18n/dict/projects.ts` (`werk`). Een AI-beeld en een schermafbeelding uit

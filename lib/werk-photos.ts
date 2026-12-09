@@ -89,11 +89,11 @@ export const werkPhotos: WerkPhoto[] = [
     },
   },
   {
-    src: "/images/werk/stuc-zuilen.jpg",
+    src: "/images/werk/stuc-relief.jpg",
     alt: {
-      nl: "Stucwerk met zuilen en ornamenten naast een spiegelwand",
-      en: "Plasterwork with columns and ornaments beside a mirrored wall",
-      ar: "جبس بأعمدة وزخارف بجوار جدار مرايا",
+      nl: "Wand met stucwerk en een uitgesneden ornamentpaneel",
+      en: "Wall with plasterwork and a carved ornament panel",
+      ar: "جدار بجبس ولوح زخرفي منحوت",
     },
   },
   {
@@ -105,11 +105,11 @@ export const werkPhotos: WerkPhoto[] = [
     },
   },
   {
-    src: "/images/werk/wand-nis-tegels.jpg",
+    src: "/images/werk/nis-natuursteen-led.jpg",
     alt: {
-      nl: "Wand met groot formaat tegels en een ondiepe nis",
-      en: "Wall with large-format tiles and a shallow niche",
-      ar: "جدار ببلاط كبير الحجم وتجويف ضحل",
+      nl: "Nis met natuursteen en led-verlichting",
+      en: "Niche with natural stone and LED lighting",
+      ar: "تجويف بحجر طبيعي وإضاءة LED",
     },
   },
   {
@@ -161,11 +161,11 @@ export const werkPhotos: WerkPhoto[] = [
     },
   },
   {
-    src: "/images/werk/stuc-strepen.jpg",
+    src: "/images/werk/bestrating-opstap.jpg",
     alt: {
-      nl: "Stucwerk met zwart-witte strepen en een doorschietende erker",
-      en: "Plasterwork with black-and-white stripes and a projecting bay",
-      ar: "جبس بخطوط سوداء وبيضاء ونافذة بارزة",
+      nl: "Bestrating met een opstap van tegels naar de voordeur",
+      en: "Paving with a tiled step up to the front door",
+      ar: "رصف بدرجات من البلاط إلى الباب الأمامي",
     },
   },
 ];
