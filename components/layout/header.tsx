@@ -184,7 +184,13 @@ export function Header() {
             aria-label={t.homeLink}
             className="flex min-h-11 shrink-0 items-center"
           >
-            <Logo markSize={scrolled ? 36 : 40} showTagline={false} priority />
+            {/* Onder sm krimpt het merk mee met de breedte: 40 px is daar te
+                breed naast de taalkeuze en de menuknop. */}
+            <Logo
+              markSize={scrolled ? "min(2.25rem, 9.5vw)" : "min(2.5rem, 10.6vw)"}
+              showTagline={false}
+              priority
+            />
           </Link>
 
           <nav aria-label={t.mainMenu} className="hidden lg:flex lg:items-center lg:gap-3.5 xl:gap-4">

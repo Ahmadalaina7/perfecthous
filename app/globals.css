@@ -116,8 +116,24 @@
     outline-offset: -1px;
   }
 
-  .logo-image {
-    outline: none;
+  /* Vertrouwensbalk: op mobiel een rustige lijst met het label links en de
+     waarde rechts. Zo valt een lange waarde niet in drie regels serif uiteen
+     en blijven de vier cijfers onder elkaar leesbaar. */
+  @media (max-width: 767px) {
+    .trust-strip { grid-template-columns: 1fr; }
+    .trust-strip > div {
+      border-top: 1px solid var(--color-paper-line);
+      padding-block: 1rem;
+      text-align: start;
+    }
+    .trust-strip > div:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+    .trust-strip > div > dd {
+      margin-top: 0.25rem;
+      font-size: 1.6rem;
+    }
   }
 
   /* Voorkom dat ankers onder de sticky header verdwijnen */

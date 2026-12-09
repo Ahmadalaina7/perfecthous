@@ -156,7 +156,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* ---------------- Vertrouwensbalk ---------------- */}
       <section className="border-b border-paper-line bg-paper" aria-label={t.trust.label}>
         <Container>
-          <dl className="grid grid-cols-2 divide-paper-line md:grid-cols-4 md:divide-x">
+          <dl className="trust-strip grid grid-cols-2 divide-paper-line md:grid-cols-4 md:divide-x">
             {trust.map((item, i) => (
               <div
                 key={item.label}

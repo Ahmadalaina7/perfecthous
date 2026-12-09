@@ -31,8 +31,9 @@ function rowsOf<T>(items: T[], size: number): T[][] {
  *   daarom als tekst onder het logo, in de taal van de pagina.
  * - Het beeld heeft een transparante achtergrond, dus het werkt op papier en op
  *   inkt zonder tweede bestand.
- * - `markSize` is de hoogte van het hele merk; de breedte volgt (4,3 : 1). Op
- *   320 px is 40 px de grootste maat die naast de taalkeuze en de menuknop past.
+ * - `markSize` is de hoogte van het hele merk; de breedte volgt (4,3 : 1).
+ *   Onder sm krijgt de header een kleinere maat mee (`min(2.5rem, 10.6vw)`),
+ *   anders past het merk op 320 px niet naast de taalkeuze en de menuknop.
  * - Het merk is een beeld, dus de naam staat in `alt`; de link eromheen heeft
  *   daarnaast een `aria-label` met dezelfde naam.
  */
@@ -46,8 +47,8 @@ export function Logo({
 }: {
   tone?: "ink" | "paper";
   className?: string;
-  /** Hoogte van het merk in px; de breedte volgt. */
-  markSize?: number;
+  /** Hoogte van het merk (px of een CSS-lengte); de breedte volgt. */
+  markSize?: number | string;
   showTagline?: boolean;
   /** Regel onder het merk; volgt de taal van de pagina. */
   tagline?: string;

@@ -234,8 +234,9 @@ vangnet-timer. Zo blijft de pagina leesbaar als JS niet laadt.
   een kopie in `plesk-site/images/logo/`. `components/brand/logo.tsx` toont het
   met `next/image`; `markSize` is de hoogte en de breedte volgt (4,3 : 1).
   Header 40 px (36 px zodra er gescrold is), footer 48 px, login 52 px, beheer
-  32 px. Op 320 px is 40 px de grootste maat die naast de taalkeuze en de
-  menuknop past. De kleine dienstenregel onder het woordmerk is uit het bestand
+  32 px. Onder sm krimpt de headermaat mee (`min(2.5rem, 10.6vw)`, gescrold
+  `min(2.25rem, 9.5vw)`): 40 px past op 320 px niet naast de taalkeuze en de
+  menuknop. De kleine dienstenregel onder het woordmerk is uit het bestand
   gehaald: op 40 px is die 4 px hoog en leest hij als een grijze streep. De
   tagline staat daarom als tekst onder het merk (footer), uit
   `lib/i18n/dict/common.ts` (`logoTagline`, 8 px / 0,18em, `--color-brass-ink`
