@@ -16,7 +16,7 @@ const nl = {
   werk: {
     eyebrow: "Uit de praktijk",
     title: "Meer werk in beeld.",
-    lead: "Een selectie uit opdrachten die we zelf hebben uitgevoerd: tegelwerk, stucwerk met ornamenten, sanitair en timmerwerk, binnen en buiten.",
+    lead: "Werk uit onze eigen praktijk: badkamers, vloeren, ornamenten en trappen. Zelf uitgevoerd, met heldere prijsafspraken.",
     note: "Alle foto's zijn eigen opnames van Perfecthous.",
   },
   cta: {
@@ -72,7 +72,7 @@ const en: typeof nl = {
   werk: {
     eyebrow: "From the trade",
     title: "More work in pictures.",
-    lead: "A selection of jobs we carried out ourselves: tiling, ornamental plasterwork, bathrooms and carpentry, indoors and out.",
+    lead: "Work from our own practice: bathrooms, floors, ornaments and stairs. Carried out by us, with clear price agreements.",
     note: "All photos are Perfecthous's own.",
   },
   cta: {
@@ -128,7 +128,7 @@ const ar: typeof nl = {
   werk: {
     eyebrow: "من العمل",
     title: "المزيد من أعمالنا بالصور.",
-    lead: "مختارات من أعمال نفّذناها بأنفسنا: البلاط والجبس الزخرفي والحمامات والنجارة، داخليًا وخارجيًا.",
+    lead: "أعمال من ممارستنا: حمامات وأرضيات وزخارف ودرج. نفّذناها بأنفسنا باتفاقات سعر واضحة.",
     note: "جميع الصور من تصوير Perfecthous.",
   },
   cta: {

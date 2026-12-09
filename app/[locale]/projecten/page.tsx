@@ -117,17 +117,27 @@ export default async function ProjectenPage({ params }: { params: Promise<{ loca
       <Section tone="dim" size="lg" rule>
         <Container>
           <SectionHeading eyebrow={t.werk.eyebrow} title={t.werk.title} lead={t.werk.lead} />
-          <ul className="mt-10 grid grid-cols-2 gap-3 md:mt-12 md:grid-cols-3 lg:grid-cols-4">
+          <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-6 md:mt-12 md:grid-cols-3 lg:grid-cols-4">
             {werkPhotos.map((photo) => (
               <li key={photo.src}>
-                <Image
-                  src={photo.src}
-                  alt={photo.alt[locale]}
-                  width={800}
-                  height={600}
-                  sizes="(min-width: 1024px) 24vw, (min-width: 768px) 32vw, 46vw"
-                  className="aspect-[4/3] w-full object-cover"
-                />
+                <figure>
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt[locale]}
+                    width={800}
+                    height={600}
+                    sizes="(min-width: 1024px) 24vw, (min-width: 768px) 32vw, 46vw"
+                    className="aspect-[4/3] w-full object-cover"
+                  />
+                  <figcaption className="mt-3">
+                    <span className="font-sans text-[0.62rem] font-semibold tracking-[0.18em] text-brass-ink uppercase">
+                      {photo.label[locale]}
+                    </span>
+                    <span className="mt-1 block font-sans text-[0.85rem] leading-snug text-ink">
+                      {photo.caption[locale]}
+                    </span>
+                  </figcaption>
+                </figure>
               </li>
             ))}
           </ul>
