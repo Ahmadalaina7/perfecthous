@@ -13,44 +13,34 @@ function rowsOf<T>(items: T[], size: number): T[][] {
 }
 
 /**
- * Beeldmerk: het huis van gereedschap van het visitekaartje, getekend in de
- * huisstijl van de site: messing ( `--color-brass` ) met een antraciete omtrek
- * (`--color-ink`), zoals de messing accenten op de pagina's.
+ * Beeldmerk: een messing hairline in de vorm van een huis, met de initialen
+ * "PH" in de display-serif van de site (Playfair Display, dezelfde letter als
+ * de koppen).
+ *
+ * Waarom zo sober: dit is een bouwbedrijf met een rustige, redactionele site.
+ * Een getekend huis van gereedschap leest op 40 px als een app-icoon; een
+ * kader met initialen leest als een merk. Het huis zit in de vorm van het
+ * kader, niet in een plaatje erin.
  *
  * Ontwerpregels die hieronder vastliggen:
  *
- * - De omtrek is niet optioneel: zonder die donkere rand wordt het messing op
- *   30 px een waas. De vulling draagt het metaal, de rand de vorm.
- * - Dak en muren zijn 9 dik, symmetrisch om x = 100, met een overstekend dak
- *   waarvan de einden loodrecht zijn afgesneden. De rechtermuur loopt door in de
- *   bek van de moersleutel, links staat de klem.
- * - De ramen zijn 2 × 2 azuren vierkanten van 16 met een eigen azuren verloop;
- *   de zwaai achter het huis is het tweede kleurstuk. Azuur is de enige koele
- *   kleur in het logo; de rest blijft messing en inkt.
- * - Werktuigen blijven doorlopen over het dak heen; er wordt niets uit het dak
- *   gesneden, want zo'n keep leest op klein formaat als een breuk.
- * - Geen micro-detail: de ribbels op de verfroller zijn twee strepen, geen
- *   tiental, en de schacht heeft geen groef. Meer detail wordt op 40 px een
- *   grijze waas.
- *
- * De verloop-id's krijgen een suffix mee (`markId`), zodat twee beeldmerken op
- * één pagina geen dubbele id's in het document zetten.
+ * - Eén hairline van 6 eenheden (≈ 1,3 px op 42 px) in `--color-brass`. Geen
+ *   verloop en geen tweede kleur: messing is op deze site een accent.
+ * - De letters staan in `currentColor`, dus ze volgen het vlak: inkt op papier,
+ *   papier op donker. Daarom hoeft het merk geen eigen kleur te weten.
+ * - De letters zijn Latijns en houden Playfair, ook op /ar: `--font-playfair`
+ *   in plaats van `--font-display`, want die laatste wijst daar naar een
+ *   Arabische stack.
+ * - Het kader is 200 × 174, net als het oude merk, zodat de headerhoogte en de
+ *   verhoudingen op alle plekken gelijk blijven.
  */
-const EDGE = "var(--color-ink)";
-
 export function LogoMark({
   className,
   size = 40,
-  markId,
 }: {
   className?: string;
   size?: number;
-  /** Suffix voor de verloop-id's; verplicht, zodat elk merk unieke id's heeft. */
-  markId: string;
 }) {
-  const metal = `url(#${markId}-metal)`;
-  const window = `url(#${markId}-azure)`;
-
   return (
     <svg
       width={size}
@@ -61,123 +51,38 @@ export function LogoMark({
       focusable="false"
       className={cn("shrink-0", className)}
     >
-      <defs>
-        {/* Messing: donker, hooglicht, terug naar donker — over het hele merk. */}
-        <linearGradient
-          id={`${markId}-metal`}
-          gradientUnits="userSpaceOnUse"
-          x1="12"
-          y1="16"
-          x2="150"
-          y2="178"
-        >
-          <stop offset="0" stopColor="var(--color-brass-ink)" />
-          <stop offset="0.25" stopColor="var(--color-brass)" />
-          <stop offset="0.5" stopColor="var(--color-brass-soft)" />
-          <stop offset="0.75" stopColor="var(--color-brass)" />
-          <stop offset="1" stopColor="var(--color-brass-ink)" />
-        </linearGradient>
-        <linearGradient
-          id={`${markId}-azure`}
-          gradientUnits="userSpaceOnUse"
-          x1="84"
-          y1="80"
-          x2="122"
-          y2="122"
-        >
-          <stop offset="0" stopColor="var(--color-azure-light)" />
-          <stop offset="1" stopColor="var(--color-azure-deep)" />
-        </linearGradient>
-      </defs>
-
-      {/* azuren zwaai achter het huis */}
       <path
-        fill={window}
-        d="M48 140 C24 148 22 162 48 166 C92 173 132 169 170 157 L167 152 C132 164 92 166 52 159 C36 156 38 148 54 143 Z"
+        d="M22 86 L100 26 L178 86 L178 158 L22 158 Z"
+        stroke="var(--color-brass)"
+        strokeWidth={6}
+        strokeLinejoin="miter"
       />
-
-      {/* dak met overstek en de twee muren */}
-      <g fill="none" strokeLinecap="butt" strokeLinejoin="miter">
-        <path d="M14 88 L100 26 L186 88" stroke={EDGE} strokeWidth={9} />
-        <path d="M14 88 L100 26 L186 88" stroke={metal} strokeWidth={5} />
-        <path d="M50 74 V144" stroke={EDGE} strokeWidth={9} />
-        <path d="M50 74 V144" stroke={metal} strokeWidth={5} />
-        <path d="M150 74 V136" stroke={EDGE} strokeWidth={9} />
-        <path d="M150 74 V136" stroke={metal} strokeWidth={5} />
-      </g>
-
-      {/* ramen: 2 × 2 azuren vierkanten */}
-      <g fill={window}>
-        <rect x="84" y="82" width="16" height="16" rx="1" />
-        <rect x="104" y="82" width="16" height="16" rx="1" />
-        <rect x="84" y="104" width="16" height="16" rx="1" />
-        <rect x="104" y="104" width="16" height="16" rx="1" />
-      </g>
-
-      {/* moersleutel: klem links, schacht, open bek rechts */}
-      <rect
-        x="54"
-        y="118"
-        width="16"
-        height="30"
-        rx="4"
-        fill={metal}
-        stroke={EDGE}
-        strokeWidth={2}
-      />
-      <path d="M64 132 H120" stroke={EDGE} strokeWidth={9} strokeLinecap="round" />
-      <path d="M64 132 H120" stroke={metal} strokeWidth={5} strokeLinecap="round" />
-      <g fill="none" strokeLinecap="butt">
-        <path
-          d="M142.5 120.7 A13 13 0 1 1 129.5 120.7"
-          stroke={EDGE}
-          strokeWidth={9}
-        />
-        <path
-          d="M142.5 120.7 A13 13 0 1 1 129.5 120.7"
-          stroke={metal}
-          strokeWidth={5}
-        />
-      </g>
-
-      {/* verfroller linksboven: rol met twee ribbels, beugel, greep met gat */}
-      <path d="M18 44 L54 28" stroke={EDGE} strokeWidth={22} strokeLinecap="round" />
-      <path d="M18 44 L54 28" stroke={metal} strokeWidth={18} strokeLinecap="round" />
-      <g stroke={EDGE} strokeWidth={1.6} strokeLinecap="round">
-        <path d="M25.5 44 L28 38" />
-        <path d="M33 40.6 L35.5 34.6" />
-      </g>
-      <path d="M52 38 L62 50" stroke={EDGE} strokeWidth={8} strokeLinecap="round" />
-      <path d="M52 38 L62 50" stroke={metal} strokeWidth={4} strokeLinecap="round" />
-      <path d="M62 52 L76 70" stroke={EDGE} strokeWidth={18} strokeLinecap="round" />
-      <path d="M62 52 L76 70" stroke={metal} strokeWidth={14} strokeLinecap="round" />
-      <circle cx="72" cy="64" r="4" stroke={EDGE} strokeWidth={2} />
-
-      {/* troffel rechts: greep met gat, korte hals, blad met vouwlijn */}
-      <path d="M168 24 L176 46" stroke={EDGE} strokeWidth={14} strokeLinecap="round" />
-      <path d="M168 24 L176 46" stroke={metal} strokeWidth={10} strokeLinecap="round" />
-      <circle cx="174" cy="30" r="4" stroke={EDGE} strokeWidth={2} />
-      <path d="M170 50 L162 58" stroke={EDGE} strokeWidth={4.5} strokeLinecap="round" />
-      <path d="M170 50 L162 58" stroke={metal} strokeWidth={2} strokeLinecap="round" />
-      <path
-        d="M162 54 C173 62 172 80 160 92 L146 100 C139 90 138 74 144 62 Z"
-        fill={metal}
-        stroke={EDGE}
-        strokeWidth={2}
-        strokeLinejoin="round"
-      />
-      <path d="M160 58 L152 78" stroke={EDGE} strokeWidth={1.6} strokeLinecap="round" />
+      <text
+        x="100"
+        y="132"
+        textAnchor="middle"
+        fill="currentColor"
+        style={{
+          fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif",
+          fontSize: 80,
+          fontWeight: 500,
+          letterSpacing: 2,
+        }}
+      >
+        PH
+      </text>
     </svg>
   );
 }
 
 /**
- * Volledig logo: beeldmerk + woordmerk in kapitalen, in de huisstijl van de
- * site. Het woordmerk is vlakke inkt (of papier op donker) in DM Sans 700: op
- * 13 px is een verloop een waas, en de site gebruikt messing alleen als accent.
+ * Volledig logo: beeldmerk + woordmerk in de display-serif, in de huisstijl van
+ * de site. Het woordmerk is vlakke inkt (of papier op donker): messing blijft
+ * een accent, geen letters.
+ *
  * Daaronder staat per taal de tagline met de zes diensten uit
- * `lib/i18n/dict/common.ts` (`logoTagline`), in messing-kapitalen met de
- * tracking van de eyebrow en een azuren streep tussen de delen.
+ * `lib/i18n/dict/common.ts` (`logoTagline`), in kleine messing-kapitalen met de
+ * tracking van de eyebrow en een messing streep tussen de delen.
  *
  * De tagline staat onder de hele lockup en niet in de tekstkolom: zes diensten
  * passen nooit onder het woordmerk. Zo kan hij op 320 px over de volle
@@ -190,15 +95,12 @@ export function Logo({
   tone = "ink",
   className,
   markSize = 40,
-  markId,
   showTagline = true,
   tagline = "Schilderwerk | Stucwerk | Tegelwerk | Gibswerk | Elektrisch werk | Reparatie",
 }: {
   tone?: "ink" | "paper";
   className?: string;
   markSize?: number;
-  /** Suffix voor de verloop-id's; verplicht, zodat elk merk unieke id's heeft. */
-  markId: string;
   showTagline?: boolean;
   /** Regel onder het woordmerk; volgt de taal van de pagina. */
   tagline?: string;
@@ -212,13 +114,11 @@ export function Logo({
   return (
     <span className={cn("flex flex-col", className)}>
       <span className="flex items-center gap-3">
-        <LogoMark size={markSize} markId={markId} />
-        <span
-          className={cn(
-            "font-brand text-[0.8125rem] font-bold tracking-[0.07em] uppercase",
-            tone === "paper" ? "text-paper" : "text-ink",
-          )}
-        >
+        <LogoMark
+          size={markSize}
+          className={tone === "paper" ? "text-paper" : "text-ink"}
+        />
+        <span className={cn("font-brand", tone === "paper" ? "text-paper" : "text-ink")}>
           Perfect House
         </span>
       </span>
@@ -234,7 +134,7 @@ export function Logo({
               {row.map((part, index) => (
                 <Fragment key={part}>
                   {index > 0 && (
-                    <span aria-hidden className="text-azure">
+                    <span aria-hidden className="text-brass" style={{ opacity: 0.55 }}>
                       |
                     </span>
                   )}

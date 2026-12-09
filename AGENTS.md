@@ -228,36 +228,26 @@ vangnet-timer. Zo blijft de pagina leesbaar als JS niet laadt.
   h1 ≤ 72 px, h2 ≤ 48 px, kaarttekst 15 px, labels ≥ 12 px; sectiepadding op de
   4-punts schaal (`sm/md/lg` in `components/ui/section.tsx`). Kleine tekst niet
   lichter dan `text-paper/65` op donker en `text-muted` op papier.
-- **Logo**: het huis van gereedschap van het visitekaartje, getekend in messing
-  met een antraciete omtrek (`components/brand/logo.tsx`, viewBox 200 × 174). Elk
-  element heeft twee lagen: een messing verloopvulling
-  (`--color-brass-ink` → `--color-brass` → `--color-brass-soft`) en een omtrek
-  `--color-ink`.
-  Die omtrek is nodig: zonder donkere rand wordt het metaal op 30 px een waas.
-  Dak en muren zijn 9 dik en symmetrisch om x = 100, met een overstekend dak
-  waarvan de einden loodrecht zijn afgesneden. De moersleutel is de onderkant van
-  het huis: klem links, schacht van 9, open bek rechts waar de rechtermuur in
-  doorloopt. De verfroller hangt linksboven over het dak met twee ribbels, een
-  beugel en een greep met ophanggat; de troffel heeft rechts een greep met gat en
-  een blad met vouwlijn over het dak. Geen micro-detail: meer ribbels, groeven of
-  schroeven worden op 40 px een grijze waas. De ramen zijn 2 × 2 azuren vierkanten
-  van 16 met een eigen azuren verloop (`--color-azure-light` →
-  `--color-azure-deep`); de azuren zwaai loopt achter het huis langs. De
-  verloop-id's krijgen via `markId` een suffix per plek (header, footer, login,
-  beheer), zodat twee beeldmerken op één pagina geen dubbele id's geven.
-  Woordmerk in kapitalen (`PERFECT HOUSE`, DM Sans 700, 13 px / 0,07em), vlak in
-  `--color-ink` op papier en `--color-paper` op donker. Geen verloop in de letters:
-  op 13 px wordt dat een waas, en de site gebruikt messing alleen als accent.
-  Daaronder per taal de tagline uit `lib/i18n/dict/common.ts` (`logoTagline`,
-  8 px / 0,18em, `--color-brass-ink` op papier en `--color-brass-soft` op donker)
-  met de zes diensten van het kaartje, in vaste rijen van drie met een azuren
-  streep ertussen. De tagline staat onder de hele lockup en
-  niet in de tekstkolom: zes diensten passen nooit onder het woordmerk, en zo
-  loopt hij op 320 px in twee vaste regels door. Header: 42 px merk, 36 px zodra
-  er gescrold is; het woordmerk volgt `tone`, dus inkt op papier en papier op
-  donker. De momentopname in `plesk-site/` is hier met de hand bijgewerkt, omdat
-  `npm run snapshot` een database vraagt; een echte build vervangt die bestanden
-  weer.
+- **Logo**: een messing hairline in de vorm van een huis, met de initialen `PH`
+  erin (`components/brand/logo.tsx`, viewBox 200 × 174). Geen verloop, geen
+  tweede kleur en geen getekend gereedschap: op 40 px leest een werktekening als
+  een app-icoon, een kader met initialen als een merk. De lijn is 6 eenheden
+  (≈ 1,3 px op 42 px) in `--color-brass`; de letters staan in `currentColor` en
+  volgen dus het vlak (inkt op papier, papier op donker), zodat het merk geen
+  eigen kleur hoeft te kennen. De letters zijn Latijns en houden Playfair via
+  `--font-playfair`, ook op /ar, waar `--font-display` naar een Arabische stack
+  wijst. Het woordmerk staat in dezelfde display-serif als de koppen
+  (`.font-brand` in `app/globals.css`: Playfair 500, 1,22rem, `--color-ink` op
+  papier en `--color-paper` op donker). Daaronder per taal de tagline uit
+  `lib/i18n/dict/common.ts` (`logoTagline`, 8 px / 0,18em, `--color-brass-ink`
+  op papier en `--color-brass-soft` op donker) met de zes diensten van het
+  kaartje, in vaste rijen van drie met een messing streep ertussen. De tagline
+  staat onder de hele lockup en niet in de tekstkolom: zes diensten passen nooit
+  onder het woordmerk, en zo loopt hij op 320 px in twee vaste regels door.
+  Header: 42 px merk, 36 px zodra er gescrold is; de lockup is 177 px breed op
+  320 px en past naast de taalkeuze en de menuknop. De momentopname in
+  `plesk-site/` is hier met de hand bijgewerkt, omdat `npm run snapshot` een
+  database vraagt; een echte build vervangt die bestanden weer.
 - **Fonts** self-hosted via `next/font/local` in `app/fonts/`;   `fontClassName(locale)` kiest voor Arabisch een Arabische stack. DM Sans is
   variabel 400–600 met daarnaast een losse 700 (`dm-sans-700-*`): zonder die
   losse face valt `font-bold` terug op 600 en wordt het logo-woordmerk niet vet. In `app/globals.css` staan RTL-overrides

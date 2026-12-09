@@ -176,11 +176,16 @@
 
   .eyebrow--plain::before { display: none; }
 
-  /* Merkwoord van het logo: altijd hetzelfde Latijnse font, ook op de
-     Arabische pagina's. Daar zet :lang(ar) --font-sans op de Arabische stack,
-     waardoor "PERFECTE HUIS" anders zou vallen dan op de Nederlandse site. */
+  /* Merkwoord van het logo: de display-serif van de koppen (Playfair Display),
+     zodat het logo dezelfde letter als de site gebruikt. Vast Latijns, ook op
+     de Arabische pagina's: daar zet :lang(ar) --font-display op een Arabische
+     stack, dus hier staat bewust --font-playfair. */
   .font-brand {
-    font-family: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-playfair), "Playfair Display", Georgia, serif;
+    font-size: 1.22rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0;
   }
 
   .hero-enter > * {
