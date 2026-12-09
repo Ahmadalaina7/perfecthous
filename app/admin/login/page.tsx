@@ -18,7 +18,7 @@ export default async function LoginPage() {
     <div className="grid min-h-screen place-items-center bg-ink px-5 py-12">
       <div className="w-full max-w-[400px]">
         <div className="mb-7 flex justify-center">
-          <Logo tone="paper" markSize={44} />
+          <Logo tone="paper" markSize={52} />
         </div>
         <div className="bg-paper p-7 md:p-8">
           <h1 className="text-[1.5rem] leading-tight">Beheerpaneel</h1>

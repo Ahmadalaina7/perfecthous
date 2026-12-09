@@ -227,33 +227,26 @@ vangnet-timer. Zo blijft de pagina leesbaar als JS niet laadt.
   h1 ≤ 72 px, h2 ≤ 48 px, kaarttekst 15 px, labels ≥ 12 px; sectiepadding op de
   4-punts schaal (`sm/md/lg` in `components/ui/section.tsx`). Kleine tekst niet
   lichter dan `text-paper/65` op donker en `text-muted` op papier.
-- **Logo**: een messing hairline in de vorm van een huis, met de initialen `PH`
-  erin (`components/brand/logo.tsx`, viewBox 200 × 174). Geen verloop, geen
-  tweede kleur en geen getekend gereedschap: op 40 px leest een werktekening als
-  een app-icoon, een kader met initialen als een merk. De lijn is 6 eenheden
-  (≈ 1,3 px op 42 px) in `--color-brass`; de letters staan in `currentColor` en
-  volgen dus het vlak (inkt op papier, papier op donker), zodat het merk geen
-  eigen kleur hoeft te kennen. De letters zijn Latijns en houden Playfair via
-  `--font-playfair`, ook op /ar, waar `--font-display` naar een Arabische stack
-  wijst. Het woordmerk staat in dezelfde display-serif als de koppen
-  (`.font-brand` in `app/globals.css`: Playfair 500, 1,22rem, `--color-ink` op
-  papier en `--color-paper` op donker). Daaronder per taal de tagline uit
+- **Logo**: het merk van het visitekaartje, precies zoals de klant het aanleverde:
+  het chrome huis van gereedschap met blauwe ramen en een blauwe zwaai, met
+  daaronder PERFECT HOUSE in chrome. Het is één beeld met transparante
+  achtergrond, `public/images/logo/perfect-house.webp` (778 × 180, 41 kB), met
+  een kopie in `plesk-site/images/logo/`. `components/brand/logo.tsx` toont het
+  met `next/image`; `markSize` is de hoogte en de breedte volgt (4,3 : 1).
+  Header 40 px (36 px zodra er gescrold is), footer 48 px, login 52 px, beheer
+  32 px. Op 320 px is 40 px de grootste maat die naast de taalkeuze en de
+  menuknop past. De kleine dienstenregel onder het woordmerk is uit het bestand
+  gehaald: op 40 px is die 4 px hoog en leest hij als een grijze streep. De
+  tagline staat daarom als tekst onder het merk (footer), uit
   `lib/i18n/dict/common.ts` (`logoTagline`, 8 px / 0,18em, `--color-brass-ink`
-  op papier en `--color-brass-soft` op donker) met de zes diensten van het
-  kaartje, in vaste rijen van drie met een messing streep ertussen. De tagline
-  staat onder de hele lockup en niet in de tekstkolom: zes diensten passen nooit
-  onder het woordmerk, en zo loopt hij op 320 px in twee vaste regels door.
-  Header: 42 px merk, 36 px zodra er gescrold is; de lockup is 177 px breed op
-  320 px en past naast de taalkeuze en de menuknop. De momentopname in
+  op papier en `--color-brass-soft` op donker) met de zes diensten in vaste
+  rijen van drie en een messing streep ertussen. De momentopname in
   `plesk-site/` is hier met de hand bijgewerkt, omdat `npm run snapshot` een
   database vraagt; een echte build vervangt die bestanden weer.
 - **Fonts** self-hosted via `next/font/local` in `app/fonts/`;   `fontClassName(locale)` kiest voor Arabisch een Arabische stack. DM Sans is
   variabel 400–600 met daarnaast een losse 700 (`dm-sans-700-*`): zonder die
   losse face valt `font-bold` terug op 600 en wordt het logo-woordmerk niet vet. In `app/globals.css` staan RTL-overrides
   (`letter-spacing: normal` voor Arabisch, spiegelende randen en iconen via `rtl:`).
-  Het logo-woordmerk is Latijns en houdt via `.font-brand` zijn eigen font én
-  tracking, ook op `/ar`; die selector is daarom uitgezonderd van de
-  `letter-spacing: normal`-regel.
 - **Foto's**: eigen opnames van het Google Maps-profiel, plus gegenereerd sfeerbeeld op
   de homehero en de twee diensten zonder eigen opname (zie hierboven). Geen stockbeeld,
   ook niet als plaatshouder, en geen gegenereerd beeld op een projectpagina.

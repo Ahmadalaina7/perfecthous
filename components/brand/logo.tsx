@@ -1,8 +1,14 @@
+import Image from "next/image";
 import { Fragment } from "react";
 import { cn } from "@/lib/utils";
 
 /** Diensten per regel in de tagline. Zes diensten worden zo twee vaste regels. */
 const SERVICES_PER_ROW = 3;
+
+/** Het merk van het visitekaartje, één beeld met transparante achtergrond. */
+const LOGO_SRC = "/images/logo/perfect-house.webp";
+const LOGO_WIDTH = 778;
+const LOGO_HEIGHT = 180;
 
 function rowsOf<T>(items: T[], size: number): T[][] {
   const rows: T[][] = [];
@@ -13,84 +19,22 @@ function rowsOf<T>(items: T[], size: number): T[][] {
 }
 
 /**
- * Beeldmerk: een messing hairline in de vorm van een huis, met de initialen
- * "PH" in de display-serif van de site (Playfair Display, dezelfde letter als
- * de koppen).
- *
- * Waarom zo sober: dit is een bouwbedrijf met een rustige, redactionele site.
- * Een getekend huis van gereedschap leest op 40 px als een app-icoon; een
- * kader met initialen leest als een merk. Het huis zit in de vorm van het
- * kader, niet in een plaatje erin.
+ * Het merk van het visitekaartje: het chrome huis van gereedschap met de blauwe
+ * ramen en de blauwe zwaai, en het woordmerk PERFECT HOUSE in chrome. De klant
+ * wil dit merk precies zo op de site, dus het is één beeld
+ * (`public/images/logo/perfect-house.webp`) en geen getekende SVG meer.
  *
  * Ontwerpregels die hieronder vastliggen:
  *
- * - Eén hairline van 8 eenheden (≈ 1,7 px op 42 px, 1,2 px op 30 px) in
- *   `--color-brass`. Geen verloop en geen tweede kleur: messing is op deze site
- *   een accent. Dunner dan dit verdwijnt de lijn op 30 px in het papier.
- * - De letters staan in `currentColor`, dus ze volgen het vlak: inkt op papier,
- *   papier op donker. Daarom hoeft het merk geen eigen kleur te weten.
- * - De letters zijn Latijns en houden Playfair, ook op /ar: `--font-playfair`
- *   in plaats van `--font-display`, want die laatste wijst daar naar een
- *   Arabische stack.
- * - Het kader is 200 × 174, net als het oude merk, zodat de headerhoogte en de
- *   verhoudingen op alle plekken gelijk blijven.
- */
-export function LogoMark({
-  className,
-  size = 40,
-}: {
-  className?: string;
-  size?: number;
-}) {
-  return (
-    <svg
-      width={size}
-      height={(size * 174) / 200}
-      viewBox="0 0 200 174"
-      fill="none"
-      aria-hidden
-      focusable="false"
-      className={cn("shrink-0", className)}
-    >
-      <path
-        d="M22 86 L100 26 L178 86 L178 158 L22 158 Z"
-        stroke="var(--color-brass)"
-        strokeWidth={8}
-        strokeLinejoin="miter"
-      />
-      <text
-        x="100"
-        y="126"
-        textAnchor="middle"
-        fill="currentColor"
-        style={{
-          fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif",
-          fontSize: 80,
-          fontWeight: 500,
-          letterSpacing: 2,
-        }}
-      >
-        PH
-      </text>
-    </svg>
-  );
-}
-
-/**
- * Volledig logo: beeldmerk + woordmerk in de display-serif, in de huisstijl van
- * de site. Het woordmerk is vlakke inkt (of papier op donker): messing blijft
- * een accent, geen letters.
- *
- * Daaronder staat per taal de tagline met de zes diensten uit
- * `lib/i18n/dict/common.ts` (`logoTagline`), in kleine messing-kapitalen met de
- * tracking van de eyebrow en een messing streep tussen de delen.
- *
- * De tagline staat onder de hele lockup en niet in de tekstkolom: zes diensten
- * passen nooit onder het woordmerk. Zo kan hij op 320 px over de volle
- * footerbreedte in twee regels doorlopen en blijft hij leesbaar.
- *
- * Het woordmerk is echte tekst (geen pad), dus het blijft scherp, staat in de
- * toegankelijke naam en kan per taal verschillen.
+ * - De kleine dienstenregel onder het woordmerk is uit het bestand gehaald: op
+ *   40 px is die 4 px hoog en leest hij als een grijze streep. De tagline staat
+ *   daarom als tekst onder het logo, in de taal van de pagina.
+ * - Het beeld heeft een transparante achtergrond, dus het werkt op papier en op
+ *   inkt zonder tweede bestand.
+ * - `markSize` is de hoogte van het hele merk; de breedte volgt (4,3 : 1). Op
+ *   320 px is 40 px de grootste maat die naast de taalkeuze en de menuknop past.
+ * - Het merk is een beeld, dus de naam staat in `alt`; de link eromheen heeft
+ *   daarnaast een `aria-label` met dezelfde naam.
  */
 export function Logo({
   tone = "ink",
@@ -98,13 +42,17 @@ export function Logo({
   markSize = 40,
   showTagline = true,
   tagline = "Schilderwerk | Stucwerk | Tegelwerk | Gibswerk | Elektrisch werk | Reparatie",
+  priority = false,
 }: {
   tone?: "ink" | "paper";
   className?: string;
+  /** Hoogte van het merk in px; de breedte volgt. */
   markSize?: number;
   showTagline?: boolean;
-  /** Regel onder het woordmerk; volgt de taal van de pagina. */
+  /** Regel onder het merk; volgt de taal van de pagina. */
   tagline?: string;
+  /** Zet het beeld in de eerste laadronde (header). */
+  priority?: boolean;
 }) {
   const parts = tagline
     .split("|")
@@ -114,15 +62,15 @@ export function Logo({
 
   return (
     <span className={cn("flex flex-col", className)}>
-      <span className="flex items-center gap-3">
-        <LogoMark
-          size={markSize}
-          className={tone === "paper" ? "text-paper" : "text-ink"}
-        />
-        <span className={cn("font-brand", tone === "paper" ? "text-paper" : "text-ink")}>
-          Perfect House
-        </span>
-      </span>
+      <Image
+        src={LOGO_SRC}
+        alt="Perfect House"
+        width={LOGO_WIDTH}
+        height={LOGO_HEIGHT}
+        priority={priority}
+        style={{ height: markSize, width: "auto" }}
+        className="shrink-0"
+      />
       {showTagline && (
         <span
           className={cn(

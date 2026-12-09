@@ -184,7 +184,7 @@ export function Header() {
             aria-label={t.homeLink}
             className="flex min-h-11 shrink-0 items-center"
           >
-            <Logo markSize={scrolled ? 36 : 42} showTagline={false} />
+            <Logo markSize={scrolled ? 36 : 40} showTagline={false} priority />
           </Link>
 
           <nav aria-label={t.mainMenu} className="hidden lg:flex lg:items-center lg:gap-3.5 xl:gap-4">
