@@ -24,7 +24,7 @@ const nl = {
   mobileMenu: "Mobiel menu",
   homeLink: "Perfecthous — naar de homepage",
   brandLine: "Aannemer & klusbedrijf · Vlissingen",
-  logoTagline: "Schilderwerk | Stucwerk | Tegelwerk | Gibswerk | Elektrawerk | Reparatie",
+  logoTagline: "Schilderwerk | Stucwerk | Tegelwerk | Gibswerk | Elektrisch werk | Reparatie",
   actions: {
     quote: "Gratis offerte",
     quoteShort: "Offerte",

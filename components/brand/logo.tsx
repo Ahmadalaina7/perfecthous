@@ -1,6 +1,17 @@
 import { Fragment } from "react";
 import { cn } from "@/lib/utils";
 
+/** Diensten per regel in de tagline. Zes diensten worden zo twee vaste regels. */
+const SERVICES_PER_ROW = 3;
+
+function rowsOf<T>(items: T[], size: number): T[][] {
+  const rows: T[][] = [];
+  for (let index = 0; index < items.length; index += size) {
+    rows.push(items.slice(index, index + size));
+  }
+  return rows;
+}
+
 /**
  * Beeldmerk: het huis van gereedschap van het visitekaartje. De vorm is
  * dezelfde als op het kaartje, maar strak getekend: elk element heeft een
@@ -180,7 +191,7 @@ export function Logo({
   markSize = 40,
   markId,
   showTagline = true,
-  tagline = "Schilderwerk | Stucwerk | Tegelwerk | Gibswerk | Elektrawerk | Reparatie",
+  tagline = "Schilderwerk | Stucwerk | Tegelwerk | Gibswerk | Elektrisch werk | Reparatie",
 }: {
   tone?: "ink" | "paper";
   className?: string;
@@ -195,6 +206,7 @@ export function Logo({
     .split("|")
     .map((part) => part.trim())
     .filter(Boolean);
+  const rows = rowsOf(parts, SERVICES_PER_ROW);
 
   return (
     <span className={cn("flex flex-col", className)}>
@@ -219,22 +231,23 @@ export function Logo({
             tone === "paper" ? "text-paper/60" : "text-muted",
           )}
         >
-          {[parts.slice(0, 3), parts.slice(3)].map((row) =>
-            row.length ? (
-              <span key={row.join()} className="whitespace-nowrap">
-                {row.map((part, index) => (
-                  <Fragment key={part}>
-                    {index > 0 && (
-                      <span aria-hidden className="mx-1.5 text-azure">
-                        |
-                      </span>
-                    )}
+          {rows.map((row) => (
+            <span key={row.join()} className="flex flex-wrap items-center gap-x-1.5">
+              {row.map((part, index) => (
+                <Fragment key={part}>
+                  {index > 0 && (
+                    <span aria-hidden className="text-azure">
+                      |
+                    </span>
+                  )}
+                  <span className="whitespace-nowrap">
                     {part}
-                  </Fragment>
-                ))}
-              </span>
-            ) : null,
-          )}
+                    <span className="sr-only">, </span>
+                  </span>
+                </Fragment>
+              ))}
+            </span>
+          ))}
         </span>
       )}
     </span>
