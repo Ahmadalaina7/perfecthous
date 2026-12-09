@@ -2,21 +2,22 @@ import type { Locale } from "./i18n/config";
 
 /**
  * Eigen werkfoto's van Perfecthous, door de klant aangeleverd als WhatsApp-archief
- * (december 2026). Ze staan op `/projecten` in de sectie "Meer werk in beeld":
- * tegelwerk, stucwerk met ornamenten, sanitair, timmerwerk en afbouw.
+ * (december 2026). Ze staan op `/projecten` in de sectie "Meer werk in beeld".
  *
- * Elk beeld heeft drie lagen tekst:
- * - `label`: de discipline, in de kleine kapitalen boven de foto (zoals het
- *   eyebrow-label elders op de site);
- * - `caption`: één zakelijke regel onder de foto, in de trant van een portfolio;
+ * Alleen afgerond werk staat hier: foto's met losse panelen, gereedschap of een
+ * halve wand zijn eruit gelaten. Vier lagen per foto:
+ * - `link`: de dienstpagina waar het label naar wijst;
+ * - `label`: de discipline in kleine messing kapitalen (een link, geen dode tekst);
+ * - `caption`: één zakelijke regel onder de foto;
  * - `alt`: de volledige beschrijving voor een schermlezer, per taal.
  *
- * De bestanden staan in `public/images/werk/`, al gedraaid en tot 1600 px
- * verkleind (kleiner bronmateriaal wordt niet opgeschaald). Nieuwe foto's? Zet
- * het bestand erbij en voeg hier een regel toe; de galerij volgt de lijst.
+ * De bestanden staan in `public/images/werk/`, gedraaid, bijgesneden waar nodig
+ * en tot 1600 px verkleind (kleiner bronmateriaal wordt niet opgeschaald).
+ * Nieuwe foto's? Zet het bestand erbij en voeg hier een regel toe.
  */
 export type WerkPhoto = {
   src: string;
+  link: string;
   label: Record<Locale, string>;
   caption: Record<Locale, string>;
   alt: Record<Locale, string>;
@@ -25,6 +26,7 @@ export type WerkPhoto = {
 export const werkPhotos: WerkPhoto[] = [
   {
     src: "/images/werk/entree-marmeren-treden.jpg",
+    link: "/diensten/tegelwerk",
     label: { nl: "Tegelwerk", en: "Tiling", ar: "أعمال البلاط" },
     caption: { nl: "Entree · marmer en graniet", en: "Entrance · marble and granite", ar: "مدخل · رخام وجرانيت" },
     alt: {
@@ -35,6 +37,7 @@ export const werkPhotos: WerkPhoto[] = [
   },
   {
     src: "/images/werk/verguld-kapiteel.jpg",
+    link: "/diensten/stucwerk",
     label: { nl: "Stucwerk", en: "Plasterwork", ar: "أعمال الجبس" },
     caption: { nl: "Kapiteel · bladgoud", en: "Capital · gold leaf", ar: "تاج · ورق ذهب" },
     alt: {
@@ -45,16 +48,18 @@ export const werkPhotos: WerkPhoto[] = [
   },
   {
     src: "/images/werk/tuin-bestrating.jpg",
+    link: "/diensten/tegelwerk",
     label: { nl: "Tegelwerk", en: "Tiling", ar: "أعمال البلاط" },
-    caption: { nl: "Tuin · bestrating en gazon", en: "Garden · paving and lawn", ar: "حديقة · رصف ومرج" },
+    caption: { nl: "Tuin · bestrating en gras", en: "Garden · paving and grass", ar: "حديقة · رصف وعشب" },
     alt: {
-      nl: "Tuin met nieuwe bestrating, een pad van lichte stenen en een vers gazon",
-      en: "Garden with new paving, a path of light stones and a fresh lawn",
-      ar: "حديقة برصف جديد وممر من حجر فاتح ومرج جديد",
+      nl: "Tuin met nieuwe bestrating en een pad van lichte stenen, met groen gras aan beide kanten",
+      en: "Garden with new paving and a path of light stones, with green grass on both sides",
+      ar: "حديقة برصف جديد وممر من حجر فاتح، مع عشب أخضر على الجانبين",
     },
   },
   {
     src: "/images/werk/stuc-kapiteel.jpg",
+    link: "/diensten/stucwerk",
     label: { nl: "Stucwerk", en: "Plasterwork", ar: "أعمال الجبس" },
     caption: { nl: "Kapiteel · bladornament", en: "Capital · leaf ornament", ar: "تاج · زخرفة ورقية" },
     alt: {
@@ -64,17 +69,8 @@ export const werkPhotos: WerkPhoto[] = [
     },
   },
   {
-    src: "/images/werk/badkamer-tegels.jpg",
-    label: { nl: "Tegelwerk", en: "Tiling", ar: "أعمال البلاط" },
-    caption: { nl: "Badkamer · tegelwerk", en: "Bathroom · tiling", ar: "حمام · بلاط" },
-    alt: {
-      nl: "Badkamer in afbouw met nieuwe wand- en vloertegels en een ligbad",
-      en: "Bathroom under construction with new wall and floor tiles and a bath",
-      ar: "حمام قيد التشطيب ببلاط جديد للجدران والأرضية وحوض استحمام",
-    },
-  },
-  {
     src: "/images/werk/pad-bestrating.jpg",
+    link: "/diensten/tegelwerk",
     label: { nl: "Tegelwerk", en: "Tiling", ar: "أعمال البلاط" },
     caption: { nl: "Pad · bestrating in de tuin", en: "Path · garden paving", ar: "ممر · رصف في الحديقة" },
     alt: {
@@ -84,17 +80,8 @@ export const werkPhotos: WerkPhoto[] = [
     },
   },
   {
-    src: "/images/werk/stucrelief-fries.jpg",
-    label: { nl: "Stucwerk", en: "Plasterwork", ar: "أعمال الجبس" },
-    caption: { nl: "Fries · uitgesneden reliëf", en: "Frieze · carved relief", ar: "فريز · نقش بارز" },
-    alt: {
-      nl: "Stucwerk met een uitgesneden reliëffries langs de rand van een wand",
-      en: "Plasterwork with a carved relief frieze along the edge of a wall",
-      ar: "جبس بفريز بارز منحوت على حافة جدار",
-    },
-  },
-  {
     src: "/images/werk/zwevende-trap.jpg",
+    link: "/diensten/timmerwerk",
     label: { nl: "Timmerwerk", en: "Carpentry", ar: "النجارة" },
     caption: { nl: "Trap · zwevende treden", en: "Stairs · floating treads", ar: "درج · درجات معلّقة" },
     alt: {
@@ -104,27 +91,8 @@ export const werkPhotos: WerkPhoto[] = [
     },
   },
   {
-    src: "/images/werk/terras-grote-tegels.jpg",
-    label: { nl: "Tegelwerk", en: "Tiling", ar: "أعمال البلاط" },
-    caption: { nl: "Terras · groot formaat tegels", en: "Patio · large-format tiles", ar: "تراس · بلاط كبير" },
-    alt: {
-      nl: "Terras met groot formaat grijze tegels, strak in verband gelegd",
-      en: "Patio with large-format grey tiles, laid in a tight bond",
-      ar: "تراس ببلاط رمادي كبير الحجم مرصوف بإحكام",
-    },
-  },
-  {
-    src: "/images/werk/stuc-relief.jpg",
-    label: { nl: "Stucwerk", en: "Plasterwork", ar: "أعمال الجبس" },
-    caption: { nl: "Wand · ornamentpaneel", en: "Wall · ornament panel", ar: "جدار · لوح زخرفي" },
-    alt: {
-      nl: "Wand met stucwerk en een uitgesneden ornamentpaneel",
-      en: "Wall with plasterwork and a carved ornament panel",
-      ar: "جدار بجبس ولوح زخرفي منحوت",
-    },
-  },
-  {
     src: "/images/werk/plafond-houten-balken.jpg",
+    link: "/diensten/timmerwerk",
     label: { nl: "Timmerwerk", en: "Carpentry", ar: "النجارة" },
     caption: { nl: "Plafond · houten balken", en: "Ceiling · wooden beams", ar: "سقف · عوارض خشبية" },
     alt: {
@@ -135,7 +103,8 @@ export const werkPhotos: WerkPhoto[] = [
   },
   {
     src: "/images/werk/nis-natuursteen-led.jpg",
-    label: { nl: "Afbouw", en: "Finishing", ar: "التشطيب" },
+    link: "/diensten/tegelwerk",
+    label: { nl: "Tegelwerk", en: "Tiling", ar: "أعمال البلاط" },
     caption: { nl: "Nis · natuursteen en led", en: "Niche · natural stone and LED", ar: "تجويف · حجر طبيعي وإضاءة" },
     alt: {
       nl: "Nis met natuursteen en led-verlichting",
@@ -145,6 +114,7 @@ export const werkPhotos: WerkPhoto[] = [
   },
   {
     src: "/images/werk/kroonlijst-detail.jpg",
+    link: "/diensten/stucwerk",
     label: { nl: "Stucwerk", en: "Plasterwork", ar: "أعمال الجبس" },
     caption: { nl: "Kroonlijst · profielwerk", en: "Cornice · mouldings", ar: "كورنيش · بروفيلات" },
     alt: {
@@ -155,6 +125,7 @@ export const werkPhotos: WerkPhoto[] = [
   },
   {
     src: "/images/werk/wand-travertin.jpg",
+    link: "/diensten/tegelwerk",
     label: { nl: "Tegelwerk", en: "Tiling", ar: "أعمال البلاط" },
     caption: { nl: "Wand · travertin en staal", en: "Wall · travertine and steel", ar: "جدار · ترافرتين وفولاذ" },
     alt: {
@@ -165,6 +136,7 @@ export const werkPhotos: WerkPhoto[] = [
   },
   {
     src: "/images/werk/balken-lichtnis.jpg",
+    link: "/diensten/timmerwerk",
     label: { nl: "Timmerwerk", en: "Carpentry", ar: "النجارة" },
     caption: { nl: "Nis · balken met licht", en: "Recess · lit beams", ar: "تجويف · عوارض بإضاءة" },
     alt: {
@@ -175,6 +147,7 @@ export const werkPhotos: WerkPhoto[] = [
   },
   {
     src: "/images/werk/stuc-arcade.jpg",
+    link: "/diensten/stucwerk",
     label: { nl: "Stucwerk", en: "Plasterwork", ar: "أعمال الجبس" },
     caption: { nl: "Arcade · spitsbogen", en: "Arcade · pointed arches", ar: "قوس · أقواس مدببة" },
     alt: {
@@ -185,6 +158,7 @@ export const werkPhotos: WerkPhoto[] = [
   },
   {
     src: "/images/werk/wand-marmerdessin.jpg",
+    link: "/diensten/tegelwerk",
     label: { nl: "Tegelwerk", en: "Tiling", ar: "أعمال البلاط" },
     caption: { nl: "Wand · marmerdessin", en: "Wall · marble pattern", ar: "جدار · نقشة رخام" },
     alt: {
@@ -195,6 +169,7 @@ export const werkPhotos: WerkPhoto[] = [
   },
   {
     src: "/images/werk/trap-balken-spots.jpg",
+    link: "/diensten/timmerwerk",
     label: { nl: "Timmerwerk", en: "Carpentry", ar: "النجارة" },
     caption: { nl: "Trapgat · balken en spots", en: "Stairwell · beams and spots", ar: "بئر الدرج · عوارض وإضاءة" },
     alt: {
@@ -205,6 +180,7 @@ export const werkPhotos: WerkPhoto[] = [
   },
   {
     src: "/images/werk/bestrating-opstap.jpg",
+    link: "/diensten/tegelwerk",
     label: { nl: "Tegelwerk", en: "Tiling", ar: "أعمال البلاط" },
     caption: { nl: "Opstap · tegelwerk", en: "Step · tiling", ar: "درجات · بلاط" },
     alt: {

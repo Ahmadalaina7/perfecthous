@@ -17,7 +17,6 @@ const nl = {
     eyebrow: "Uit de praktijk",
     title: "Meer werk in beeld.",
     lead: "Werk uit onze eigen praktijk: badkamers, vloeren, ornamenten en trappen. Zelf uitgevoerd, met heldere prijsafspraken.",
-    note: "Alle foto's zijn eigen opnames van Perfecthous.",
   },
   cta: {
     title: "Uw project als volgende?",
@@ -73,7 +72,6 @@ const en: typeof nl = {
     eyebrow: "From the trade",
     title: "More work in pictures.",
     lead: "Work from our own practice: bathrooms, floors, ornaments and stairs. Carried out by us, with clear price agreements.",
-    note: "All photos are Perfecthous's own.",
   },
   cta: {
     title: "Your project next?",
@@ -129,7 +127,6 @@ const ar: typeof nl = {
     eyebrow: "من العمل",
     title: "المزيد من أعمالنا بالصور.",
     lead: "أعمال من ممارستنا: حمامات وأرضيات وزخارف ودرج. نفّذناها بأنفسنا باتفاقات سعر واضحة.",
-    note: "جميع الصور من تصوير Perfecthous.",
   },
   cta: {
     title: "مشروعك هو التالي؟",

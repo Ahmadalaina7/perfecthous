@@ -121,13 +121,17 @@ een onderschrift of alt-tekst die het als sfeerbeeld benoemt ("Sfeerbeeld · …
 "eigen werk". Voeg nooit zomaar een stockfoto toe.
 
 **De nieuwste werkfoto's van de klant** (december 2026) staan in
-`public/images/werk/`: negentien foto's uit het WhatsApp-archief, gedraaid en tot
-1600 px verkleind (kleiner bronmateriaal wordt niet opgeschaald), met een kopie in
+`public/images/werk/`: vijftien foto's uit het WhatsApp-archief, gedraaid,
+bijgesneden waar rommel in beeld stond en tot 1600 px verkleind (kleiner
+bronmateriaal wordt niet opgeschaald), met een kopie in
 `plesk-site/images/werk/`. Ze staan op
-`/projecten` in de sectie "Meer werk in beeld" (2/3/4 tegels per rij, 4:3). De
-lijst en de alt-tekst per taal staan in `lib/werk-photos.ts`, de sectiekop in
-`lib/i18n/dict/projects.ts` (`werk`). Een AI-beeld en een schermafbeelding uit
-die map zijn niet gebruikt; de rest is eigen werk.
+`/projecten` in de sectie "Meer werk in beeld" (2/3/4 tegels per rij, 4:3). Elke
+foto heeft een messing discipline-label dat naar de dienstpagina linkt, een
+korte zakelijke regel en een alt-tekst per taal; die staan in
+`lib/werk-photos.ts`, de sectiekop in `lib/i18n/dict/projects.ts` (`werk`). Een
+AI-beeld en een schermafbeelding uit de map zijn niet gebruikt, en foto's met
+losse panelen of gereedschap in beeld zijn weggelaten: alleen afgerond werk staat
+in de galerij.
 
 Op het profiel staan circa 118 foto's, waarvan de meeste van bezoekers en de 360-tour
 zijn. De eigen werkfoto's zijn op te halen via de fotogalerij: open de place-pagina in

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { PageHero } from "@/components/page-hero";
 import { Container, Section, SectionHeading } from "@/components/ui/section";
@@ -130,9 +131,12 @@ export default async function ProjectenPage({ params }: { params: Promise<{ loca
                     className="aspect-[4/3] w-full object-cover"
                   />
                   <figcaption className="mt-3">
-                    <span className="font-sans text-[0.62rem] font-semibold tracking-[0.18em] text-brass-ink uppercase">
+                    <Link
+                      href={localePath(locale, photo.link)}
+                      className="link-underline font-sans text-[0.62rem] font-semibold tracking-[0.18em] text-brass-ink uppercase"
+                    >
                       {photo.label[locale]}
-                    </span>
+                    </Link>
                     <span className="mt-1 block font-sans text-[0.85rem] leading-snug text-ink">
                       {photo.caption[locale]}
                     </span>
@@ -141,9 +145,6 @@ export default async function ProjectenPage({ params }: { params: Promise<{ loca
               </li>
             ))}
           </ul>
-          <p className="mt-8 font-sans text-[0.78rem] leading-relaxed text-muted">
-            {t.werk.note}
-          </p>
         </Container>
       </Section>
 
