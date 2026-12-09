@@ -1,22 +1,30 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Beeldmerk: het huis van gereedschap van het visitekaartje, maar uitgevoerd als
- * een strak pictogram in plaats van als natekening van de 3D-mockup.
+ * Beeldmerk: het huis van gereedschap van het visitekaartje, getekend als
+ * metaalvlak met een donkere omtrek in plaats van als 3D-mockup.
  *
  * Ontwerpregels die hieronder vastliggen:
  *
- * - Eén lijndikte voor de bouw: dak en muren zijn allebei 9. Daarbinnen zijn de
- *   werktuigen iets lichter (5,5–9,5), zodat het huis altijd de hoofdvorm blijft.
- * - Alles staat op dezelfde 4-punts maatvoering (viewBox 200 × 155) en is
- *   symmetrisch om x = 95; de ramen zijn het enige kleurblok.
- * - Geen micro-detail: geen groef in de sleutelschacht, geen ophanggaten, geen
- *   schaduw. Die verdwijnen op 38 px en worden dan een grijze waas.
- * - Werktuigen die het dak kruisen blijven doorlopen; er wordt niets uit het dak
+ * - Elk element heeft een lichte metaalvulling (`--color-steel`) met een donkere
+ *   omtrek (`--color-steel-line`), net als op het kaartje. De omtrek houdt de vorm
+ *   leesbaar op 30 px; zonder die omtrek wordt het vlak op klein formaat een waas.
+ * - Dak en muren zijn 9 dik, symmetrisch om x = 100, met een overstekend dak
+ *   waarvan de einden loodrecht zijn afgesneden. De rechtermuur loopt door in de
+ *   bek van de moersleutel, links staat de klem.
+ * - De ramen zijn 2 × 2 azuren vierkanten van 16 (`--color-azure`), het enige
+ *   kleurblok naast de zwaai achter het huis.
+ * - Werktuigen blijven doorlopen over het dak heen; er wordt niets uit het dak
  *   gesneden, want zo'n keep leest op klein formaat als een breuk.
- * - De azuren zwaai onder het huis is de enige decoratie: een dunne streek die
- *   naar beide kanten uitloopt, zoals op het kaartje.
+ * - Geen micro-detail: geen ribbels op de verfroller, geen groef in de schacht,
+ *   geen schroef in de klem. Die verdwijnen op 40 px en worden een grijze waas.
+ *
+ * De zwaai staat achter het huis, zodat hij onder de moersleutel doorloopt zoals
+ * op het kaartje.
  */
+const METAL = "var(--color-steel)";
+const EDGE = "var(--color-steel-line)";
+
 export function LogoMark({
   className,
   tone = "ink",
@@ -26,83 +34,88 @@ export function LogoMark({
   tone?: "ink" | "paper";
   size?: number;
 }) {
-  const ink = tone === "paper" ? "var(--color-paper)" : "var(--color-ink)";
   return (
     <svg
       width={size}
-      height={(size * 155) / 200}
-      viewBox="0 0 200 155"
+      height={(size * 174) / 200}
+      viewBox="0 0 200 174"
       fill="none"
       aria-hidden
       focusable="false"
       className={cn("shrink-0", className)}
+      data-tone={tone}
     >
-      {/* dak en muren */}
-      <g stroke={ink} strokeLinejoin="miter" strokeLinecap="butt" fill="none">
-        <path d="M12 78 L95 14 L178 78" strokeWidth={9} />
-        <path d="M38 62 V132" strokeWidth={9} />
-        <path d="M152 62 V126" strokeWidth={9} />
-      </g>
-
-      {/* troffel: greep boven het dak, steel, blad binnen de muren */}
-      <path
-        d="M143 18 L149 34"
-        stroke={ink}
-        strokeWidth={11}
-        strokeLinecap="round"
-        fill="none"
-      />
-      <path
-        d="M148 36 L133 56"
-        stroke={ink}
-        strokeWidth={5.5}
-        strokeLinecap="round"
-        fill="none"
-      />
-      <path d="M129 58 L145 72 L134 100 L119 80 Z" fill={ink} />
-
-      {/* moersleutel: kophuis links, schacht, open ring rechts */}
-      <rect x="36" y="114" width="26" height="21" rx="4" fill={ink} />
-      <rect x="50" y="120" width="100" height="9" fill={ink} />
-      <path
-        d="M171.6 131.9 A11 11 0 1 1 171.6 120.1"
-        stroke={ink}
-        strokeWidth={8.5}
-        strokeLinecap="butt"
-        fill="none"
-      />
-
-      {/* ramen */}
-      <g fill="var(--color-azure)">
-        <rect x="79" y="64" width="14" height="14" rx="1.5" />
-        <rect x="98" y="64" width="14" height="14" rx="1.5" />
-        <rect x="79" y="83" width="14" height="14" rx="1.5" />
-        <rect x="98" y="83" width="14" height="14" rx="1.5" />
-      </g>
-
-      {/* verfroller met beugel en knop, linksboven over het dak */}
-      <rect
-        x="6"
-        y="16.5"
-        width="50"
-        height="17"
-        rx="8.5"
-        fill={ink}
-        transform="rotate(-45 31 25)"
-      />
-      <path
-        d="M43 37 L49 45"
-        stroke={ink}
-        strokeWidth={6.5}
-        strokeLinecap="round"
-        fill="none"
-      />
-      <circle cx="57" cy="58" r="6.5" stroke={ink} strokeWidth={5} fill="none" />
-
-      {/* de azuren zwaai onder het huis */}
+      {/* azuren zwaai achter het huis */}
       <path
         fill="var(--color-azure)"
-        d="M14 136 C54 148 120 149 168 136 L168 139.5 C120 152 54 151 14 139.5 Z"
+        d="M48 140 C24 148 22 162 48 166 C92 173 132 169 170 157 L167 152 C132 164 92 166 52 159 C36 156 38 148 54 143 Z"
+      />
+
+      {/* dak met overstek en de twee muren */}
+      <g fill="none" strokeLinecap="butt" strokeLinejoin="miter">
+        <path d="M14 88 L100 26 L186 88" stroke={EDGE} strokeWidth={9} />
+        <path d="M14 88 L100 26 L186 88" stroke={METAL} strokeWidth={5} />
+        <path d="M50 74 V144" stroke={EDGE} strokeWidth={9} />
+        <path d="M50 74 V144" stroke={METAL} strokeWidth={5} />
+        <path d="M150 74 V136" stroke={EDGE} strokeWidth={9} />
+        <path d="M150 74 V136" stroke={METAL} strokeWidth={5} />
+      </g>
+
+      {/* ramen: 2 × 2 azuren vierkanten */}
+      <g fill="var(--color-azure)">
+        <rect x="84" y="82" width="16" height="16" rx="1" />
+        <rect x="104" y="82" width="16" height="16" rx="1" />
+        <rect x="84" y="104" width="16" height="16" rx="1" />
+        <rect x="104" y="104" width="16" height="16" rx="1" />
+      </g>
+
+      {/* moersleutel: klem links, schacht, open bek rechts */}
+      <rect
+        x="54"
+        y="118"
+        width="16"
+        height="30"
+        rx="4"
+        fill={METAL}
+        stroke={EDGE}
+        strokeWidth={2}
+      />
+      <path d="M64 132 H120" stroke={EDGE} strokeWidth={9} strokeLinecap="round" />
+      <path d="M64 132 H120" stroke={METAL} strokeWidth={5} strokeLinecap="round" />
+      <g fill="none" strokeLinecap="butt">
+        <path
+          d="M142.5 120.7 A13 13 0 1 1 129.5 120.7"
+          stroke={EDGE}
+          strokeWidth={9}
+        />
+        <path
+          d="M142.5 120.7 A13 13 0 1 1 129.5 120.7"
+          stroke={METAL}
+          strokeWidth={5}
+        />
+      </g>
+
+      {/* verfroller linksboven: rol, beugel, greep met ophanggat */}
+      <path d="M18 44 L54 28" stroke={EDGE} strokeWidth={22} strokeLinecap="round" />
+      <path d="M18 44 L54 28" stroke={METAL} strokeWidth={18} strokeLinecap="round" />
+      <path d="M52 38 L62 50" stroke={EDGE} strokeWidth={8} strokeLinecap="round" />
+      <path d="M52 38 L62 50" stroke={METAL} strokeWidth={4} strokeLinecap="round" />
+      <path d="M62 52 L76 70" stroke={EDGE} strokeWidth={18} strokeLinecap="round" />
+      <path d="M62 52 L76 70" stroke={METAL} strokeWidth={14} strokeLinecap="round" />
+      <circle cx="72" cy="64" r="4" stroke={EDGE} strokeWidth={2} />
+
+      {/* troffel rechts: greep met gat, korte hals, blad over het dak */}
+      <path d="M168 24 L176 46" stroke={EDGE} strokeWidth={14} strokeLinecap="round" />
+      <path d="M168 24 L176 46" stroke={METAL} strokeWidth={10} strokeLinecap="round" />
+      <circle cx="174" cy="30" r="4" stroke={EDGE} strokeWidth={2} />
+      <path d="M170 50 L162 58" stroke={EDGE} strokeWidth={4.5} strokeLinecap="round" />
+      <path d="M170 50 L162 58" stroke={METAL} strokeWidth={2} strokeLinecap="round" />
+      <path
+        d="M162 54 C173 62 172 80 160 92 L146 100 C139 90 138 74 144 62 Z"
+        fill={METAL}
+        stroke={EDGE}
+        strokeWidth={2}
+        strokeLinejoin="round"
       />
     </svg>
   );
@@ -110,17 +123,20 @@ export function LogoMark({
 
 /**
  * Volledig logo: beeldmerk + woordmerk in kapitalen, zoals op het aangeleverde
- * logo. Woordmerk in DM Sans 600 met ruime letterafstand, daaronder de tagline in
- * dezelfde kapitalen maar kleiner en met meer spatiëring, zodat er één tekstblok
- * ontstaat. Het woordmerk is echte tekst (geen pad), dus het blijft scherp, staat
- * in de toegankelijke naam en kan per taal verschillen.
+ * logo. Woordmerk in DM Sans, vet en met ruime letterafstand; daaronder de
+ * tagline in dezelfde kapitalen, kleiner en met meer spatiëring. De delen van de
+ * tagline staan van elkaar met een azuren streep, net als op het kaartje.
+ *
+ * Het woordmerk is echte tekst (geen pad), dus het blijft scherp, staat in de
+ * toegankelijke naam en kan per taal verschillen. De tagline komt uit
+ * `lib/i18n/dict/common.ts` (`logoTagline`) en gebruikt `|` als scheiding.
  */
 export function Logo({
   tone = "ink",
   className,
   markSize = 40,
   showTagline = true,
-  tagline = "Bouw & installatie",
+  tagline = "Bouw | Installatie",
 }: {
   tone?: "ink" | "paper";
   className?: string;
@@ -129,13 +145,14 @@ export function Logo({
   /** Regel onder het woordmerk; volgt de taal van de pagina. */
   tagline?: string;
 }) {
+  const parts = tagline.split("|").map((part) => part.trim());
   return (
     <span className={cn("flex items-center gap-3", className)}>
       <LogoMark tone={tone} size={markSize} />
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            "font-brand text-[0.8125rem] font-semibold tracking-[0.07em] uppercase",
+            "font-brand text-[0.8125rem] font-bold tracking-[0.07em] uppercase",
             tone === "paper" ? "text-paper" : "text-ink",
           )}
         >
@@ -148,7 +165,16 @@ export function Logo({
               tone === "paper" ? "text-paper/60" : "text-muted",
             )}
           >
-            {tagline}
+            {parts.map((part, index) => (
+              <span key={part}>
+                {index > 0 && (
+                  <span aria-hidden className="mx-1.5 text-azure">
+                    |
+                  </span>
+                )}
+                {part}
+              </span>
+            ))}
           </span>
         )}
       </span>

@@ -24,7 +24,7 @@ const nl = {
   mobileMenu: "Mobiel menu",
   homeLink: "Perfecthous — naar de homepage",
   brandLine: "Aannemer & klusbedrijf · Vlissingen",
-  logoTagline: "Bouw & installatie",
+  logoTagline: "Bouw | Installatie",
   actions: {
     quote: "Gratis offerte",
     quoteShort: "Offerte",
@@ -162,7 +162,7 @@ const en: typeof nl = {
   mobileMenu: "Mobile menu",
   homeLink: "Perfecthous — go to the homepage",
   brandLine: "Builder & handyman · Vlissingen",
-  logoTagline: "Build & installation",
+  logoTagline: "Build | Installation",
   actions: {
     quote: "Free quote",
     quoteShort: "Quote",
@@ -299,7 +299,7 @@ const ar: typeof nl = {
   mobileMenu: "قائمة الهاتف",
   homeLink: "Perfecthous — العودة إلى الصفحة الرئيسية",
   brandLine: "مقاول وشركة خدمات · فلِسِنغن",
-  logoTagline: "بناء وتركيب",
+  logoTagline: "بناء | تركيب",
   actions: {
     quote: "عرض سعر مجاني",
     quoteShort: "عرض سعر",
