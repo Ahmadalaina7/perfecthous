@@ -52,7 +52,7 @@ export function Footer({ locale }: { locale: Locale }) {
         <div className="grid gap-12 lg:grid-cols-[1.35fr_2.4fr]">
           {/* Merk + contact */}
           <div>
-            <Logo tone="paper" markSize={42} tagline={t.logoTagline} />
+            <Logo tone="paper" markSize={42} markId="ph-footer" tagline={t.logoTagline} />
             <p className="mt-6 max-w-[34ch] text-[0.9375rem] leading-relaxed text-paper/60">
               {t.footer.intro}
             </p>

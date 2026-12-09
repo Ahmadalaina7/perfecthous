@@ -25,7 +25,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <Container className="flex h-16 items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <Link href="/admin" aria-label="Naar het beheeroverzicht">
-              <Logo markSize={30} showTagline={false} />
+              <Logo markSize={30} markId="ph-admin" showTagline={false} />
             </Link>
             <span className="hidden font-sans text-[0.66rem] font-semibold tracking-[0.16em] text-brass-ink uppercase sm:inline">
               Beheer

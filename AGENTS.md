@@ -206,8 +206,9 @@ vangnet-timer. Zo blijft de pagina leesbaar als JS niet laadt.
 - **Versies**: Next 16.4.6, React 19.3.1, Prisma **6.19.3** (Prisma 8 RC is onstabiel),
   `next-auth@beta` 5, Tailwind 4 (CSS-first `@theme` in `app/globals.css`).
 - **Tokens**: inkt `#1a1d21`, papier `#f6f4f0`, messing `#b8924a`, `brass-ink #8a6b2f`, azuur `#2f8fd6` (ramen in het logo)
-  (nodig voor AA-contrast op papier), staal `#c3ccd3` en `steel-line #2b3138` (het metaal
-  van het logo), muted `#5c6167`. Gebruik de tokens/klassen
+  (nodig voor AA-contrast op papier), staal `#c6d0d9`, `steel-hi #f2f6f9`,
+  `steel-low #8c97a2` en `steel-line #262c33` (het metaal van het logo),
+  `azure-light #3d9ade` / `azure-deep #1b6398` (ramen), muted `#5c6167`. Gebruik de tokens/klassen
   (`container-page`, `eyebrow`, `link-underline`), geen losse hexwaarden.
 - **Stijlsysteem** (naar de taste-skill, zie `## Testen`): één knopvorm uit
   `components/ui/button.tsx` — hover 1 px omhoog, `active:scale-[0.96]`; kaarten uit
@@ -215,23 +216,28 @@ vangnet-timer. Zo blijft de pagina leesbaar als JS niet laadt.
   h1 ≤ 72 px, h2 ≤ 48 px, kaarttekst 15 px, labels ≥ 12 px; sectiepadding op de
   4-punts schaal (`sm/md/lg` in `components/ui/section.tsx`). Kleine tekst niet
   lichter dan `text-paper/65` op donker en `text-muted` op papier.
-- **Logo**: het huis van gereedschap van het visitekaartje, getekend als
-  metaalvlak met een donkere omtrek (`components/brand/logo.tsx`, viewBox
-  200 × 174). Elk element heeft dezelfde twee lagen: een vulling `--color-steel`
-  en een omtrek `--color-steel-line`. Die omtrek is nodig: de lichte vulling
-  alleen valt op papier weg en wordt op 30 px een waas. Dak en muren zijn 9 dik
-  en symmetrisch om x = 100, met een overstekend dak waarvan de einden loodrecht
-  zijn afgesneden. De moersleutel is de onderkant van het huis: klem links,
-  schacht van 9, open bek rechts waar de rechtermuur in doorloopt. De verfroller
-  hangt linksboven over het dak met een beugel en een greep met ophanggat; de
-  troffel heeft rechts een greep met gat en een blad over het dak. Geen
-  micro-detail: ribbels, groeven en schroeven worden op 40 px een grijze waas. De
-  ramen zijn 2 × 2 azuren vierkanten van 16 (`--color-azure`) en de azuren zwaai
-  loopt achter het huis langs. Woordmerk in kapitalen (`PERFECT HOUSE`, DM Sans
-  700, 13 px / 0,07em) met daaronder per taal de tagline uit
-  `lib/i18n/dict/common.ts` (`logoTagline`, 9 px / 0,22em), met een azuren streep
-  tussen de delen (`Bouw | Installatie`). Header: 42 px merk, 36 px zodra er
-  gescrold is; het woordmerk volgt `tone`, dus inkt op papier en papier op donker.
+- **Logo**: het huis van gereedschap van het visitekaartje, getekend als chroom
+  met een donkere omtrek (`components/brand/logo.tsx`, viewBox 200 × 174). Elk
+  element heeft twee lagen: een verloopvulling (`--color-steel` →
+  `--color-steel-hi` → `--color-steel-low`) en een omtrek `--color-steel-line`.
+  Die omtrek is nodig: zonder donkere rand wordt het metaal op 30 px een waas.
+  Dak en muren zijn 9 dik en symmetrisch om x = 100, met een overstekend dak
+  waarvan de einden loodrecht zijn afgesneden. De moersleutel is de onderkant van
+  het huis: klem links, schacht van 9, open bek rechts waar de rechtermuur in
+  doorloopt. De verfroller hangt linksboven over het dak met twee ribbels, een
+  beugel en een greep met ophanggat; de troffel heeft rechts een greep met gat en
+  een blad met vouwlijn over het dak. Geen micro-detail: meer ribbels, groeven of
+  schroeven worden op 40 px een grijze waas. De ramen zijn 2 × 2 azuren vierkanten
+  van 16 met een eigen azuren verloop (`--color-azure-light` →
+  `--color-azure-deep`); de azuren zwaai loopt achter het huis langs. De
+  verloop-id's krijgen via `markId` een suffix per plek (header, footer, login,
+  beheer), zodat twee beeldmerken op één pagina geen dubbele id's geven.
+  Woordmerk in kapitalen (`PERFECT HOUSE`, DM Sans 700, 13 px / 0,07em, vlak: op
+  13 px wordt chroom een grijze waas) met daaronder per taal de tagline uit
+  `lib/i18n/dict/common.ts` (`logoTagline`, 9 px / 0,22em, `whitespace-nowrap`),
+  met een azuren streep tussen de delen (`Bouw | Installatie`). Header: 42 px
+  merk, 36 px zodra er gescrold is; het woordmerk volgt `tone`, dus inkt op papier
+  en papier op donker.
 - **Fonts** self-hosted via `next/font/local` in `app/fonts/`;   `fontClassName(locale)`
   kiest voor Arabisch een Arabische stack. In `app/globals.css` staan RTL-overrides
   (`letter-spacing: normal` voor Arabisch, spiegelende randen en iconen via `rtl:`).

@@ -15,8 +15,12 @@
   --color-brass: #b8924a;        /* accent: alleen lijnen, cijfers, details */
   --color-brass-soft: #d9c093;
   --color-azure: #2f8fd6;         /* de ramen in het beeldmerk; enige kleur in het logo */
-  --color-steel: #e2e7eb;         /* metaalvlak van het beeldmerk */
-  --color-steel-line: #2b3138;    /* omtrek van dat metaal */
+  --color-steel: #c6d0d9;          /* chroom: vlak */
+  --color-steel-hi: #f2f6f9;       /* chroom: hooglicht */
+  --color-steel-low: #8c97a2;      /* chroom: donkere band */
+  --color-steel-line: #262c33;     /* omtrek van het metaal */
+  --color-azure-light: #3d9ade;    /* ramen: bovenzijde */
+  --color-azure-deep: #1b6398;     /* ramen: onderzijde */
   --color-brass-ink: #8a6b2f;    /* accent dat AA haalt op licht vlak */
   --color-muted: #5c6167;        /* bodytekst op licht (AA) */
   --color-muted-dark: #a9adaf;   /* bodytekst op donker (AA) */
