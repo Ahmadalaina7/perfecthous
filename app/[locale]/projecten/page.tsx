@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { prisma } from "@/lib/db";
 import { PageHero } from "@/components/page-hero";
-import { Container, Section } from "@/components/ui/section";
+import { Container, Section, SectionHeading } from "@/components/ui/section";
+import { werkPhotos } from "@/lib/werk-photos";
 import { ProjectGrid } from "@/components/project-grid";
 import { CtaSection } from "@/components/cta-section";
 import { JsonLd, breadcrumbSchema } from "@/components/seo/json-ld";
@@ -105,6 +107,32 @@ export default async function ProjectenPage({ params }: { params: Promise<{ loca
           <ProjectGrid locale={locale} projects={projects} labels={t.grid} />
           <p className="mt-10 max-w-[70ch] border-t border-paper-line pt-5 font-sans text-[0.78rem] leading-relaxed text-muted">
             {t.note}
+          </p>
+        </Container>
+      </Section>
+
+      {/* Eigen werkfoto's van de klant: tegelwerk, stucwerk, sanitair en
+          timmerwerk. Uniforme 4:3-tegels houden het raster rustig; de alt-tekst
+          komt per taal uit lib/werk-photos.ts. */}
+      <Section tone="dim" size="lg" rule>
+        <Container>
+          <SectionHeading eyebrow={t.werk.eyebrow} title={t.werk.title} lead={t.werk.lead} />
+          <ul className="mt-10 grid grid-cols-2 gap-3 md:mt-12 md:grid-cols-3 lg:grid-cols-4">
+            {werkPhotos.map((photo) => (
+              <li key={photo.src}>
+                <Image
+                  src={photo.src}
+                  alt={photo.alt[locale]}
+                  width={800}
+                  height={600}
+                  sizes="(min-width: 1024px) 24vw, (min-width: 768px) 32vw, 46vw"
+                  className="aspect-[4/3] w-full object-cover"
+                />
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 font-sans text-[0.78rem] leading-relaxed text-muted">
+            {t.werk.note}
           </p>
         </Container>
       </Section>

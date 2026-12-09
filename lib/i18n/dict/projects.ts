@@ -12,7 +12,13 @@ const nl = {
     lead: "Geen stockfoto's van andere bouwbedrijven, maar opdrachten die we zelf hebben gedaan. Filter op categorie of bekijk per project wat er speelde en hoe we het hebben aangepakt.",
     imageAlt: "Bedrijfsruimte met een groenwand en zwarte 3D-wandpanelen, werk van Perfecthous",
   },
-  note: "Alle foto's op deze pagina zijn eigen opnames van Perfecthous, afkomstig van ons Google Maps-profiel. Bij een kennismaking laten we graag meer foto's van uitgevoerde opdrachten in uw regio zien.",
+  note: "Alle foto's op deze pagina zijn eigen opnames van Perfecthous. Bij een kennismaking laten we graag meer foto's van uitgevoerde opdrachten in uw regio zien.",
+  werk: {
+    eyebrow: "Uit de praktijk",
+    title: "Meer werk in beeld.",
+    lead: "Een selectie uit opdrachten die we zelf hebben uitgevoerd: tegelwerk, stucwerk met ornamenten, sanitair en timmerwerk, binnen en buiten.",
+    note: "Alle foto's zijn eigen opnames van Perfecthous.",
+  },
   cta: {
     title: "Uw project als volgende?",
     text: "Vertel ons wat u wilt veranderen. We komen langs, kijken naar de ruimte en geven een eerlijke inschatting van aanpak, planning en kosten.",
@@ -62,7 +68,13 @@ const en: typeof nl = {
     lead: "No stock photos from other builders, but assignments we carried out ourselves. Filter by category or see per project what was involved and how we tackled it.",
     imageAlt: "Commercial space with a green wall and black 3D wall panels, work by Perfecthous",
   },
-  note: "All photos on this page are Perfecthous's own, taken from our Google Maps profile. During an introduction we are happy to show more photos of completed assignments in your area.",
+  note: "All photos on this page are Perfecthous's own. During an introduction we are happy to show more photos of completed assignments in your area.",
+  werk: {
+    eyebrow: "From the trade",
+    title: "More work in pictures.",
+    lead: "A selection of jobs we carried out ourselves: tiling, ornamental plasterwork, bathrooms and carpentry, indoors and out.",
+    note: "All photos are Perfecthous's own.",
+  },
   cta: {
     title: "Your project next?",
     text: "Tell us what you want to change. We visit, look at the space and give an honest estimate of approach, schedule and costs.",
@@ -112,7 +124,13 @@ const ar: typeof nl = {
     lead: "لا صور جاهزة من شركات بناء أخرى، بل مشاريع نفّذناها بأنفسنا. صنّف حسب الفئة أو اطّلع على ما كان في كل مشروع وكيف تعاملنا معه.",
     imageAlt: "مساحة تجارية بجدار أخضر وألواح سوداء ثلاثية الأبعاد، من أعمال Perfecthous",
   },
-  note: "جميع الصور في هذه الصفحة تصوير Perfecthous نفسه، من ملفنا على Google Maps. عند التعارف يسعدنا عرض المزيد من صور الأعمال المنفذة في منطقتك.",
+  note: "جميع الصور في هذه الصفحة تصوير Perfecthous نفسه. عند التعارف يسعدنا عرض المزيد من صور الأعمال المنفذة في منطقتك.",
+  werk: {
+    eyebrow: "من العمل",
+    title: "المزيد من أعمالنا بالصور.",
+    lead: "مختارات من أعمال نفّذناها بأنفسنا: البلاط والجبس الزخرفي والحمامات والنجارة، داخليًا وخارجيًا.",
+    note: "جميع الصور من تصوير Perfecthous.",
+  },
   cta: {
     title: "مشروعك هو التالي؟",
     text: "أخبرنا بما تريد تغييره. نزور المكان وننظر في المساحة ونعطي تقديرًا صادقًا للطريقة والجدول والتكلفة.",

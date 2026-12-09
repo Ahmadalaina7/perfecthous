@@ -13,20 +13,20 @@ function rowsOf<T>(items: T[], size: number): T[][] {
 }
 
 /**
- * Beeldmerk: het huis van gereedschap van het visitekaartje. De vorm is
- * dezelfde als op het kaartje, maar strak getekend: elk element heeft een
- * metaalverloop (`--color-steel-hi` → `--color-steel-low`) met een donkere
- * omtrek (`--color-steel-line`), net als de chrome van het origineel.
+ * Beeldmerk: het huis van gereedschap van het visitekaartje, getekend in de
+ * huisstijl van de site: messing ( `--color-brass` ) met een antraciete omtrek
+ * (`--color-ink`), zoals de messing accenten op de pagina's.
  *
  * Ontwerpregels die hieronder vastliggen:
  *
- * - De omtrek is niet optioneel: zonder die donkere rand wordt het lichte
- *   metaal op 30 px een waas. De vulling draagt de chrome, de rand de vorm.
+ * - De omtrek is niet optioneel: zonder die donkere rand wordt het messing op
+ *   30 px een waas. De vulling draagt het metaal, de rand de vorm.
  * - Dak en muren zijn 9 dik, symmetrisch om x = 100, met een overstekend dak
  *   waarvan de einden loodrecht zijn afgesneden. De rechtermuur loopt door in de
  *   bek van de moersleutel, links staat de klem.
  * - De ramen zijn 2 × 2 azuren vierkanten van 16 met een eigen azuren verloop;
- *   de zwaai achter het huis is het tweede kleurstuk.
+ *   de zwaai achter het huis is het tweede kleurstuk. Azuur is de enige koele
+ *   kleur in het logo; de rest blijft messing en inkt.
  * - Werktuigen blijven doorlopen over het dak heen; er wordt niets uit het dak
  *   gesneden, want zo'n keep leest op klein formaat als een breuk.
  * - Geen micro-detail: de ribbels op de verfroller zijn twee strepen, geen
@@ -36,7 +36,7 @@ function rowsOf<T>(items: T[], size: number): T[][] {
  * De verloop-id's krijgen een suffix mee (`markId`), zodat twee beeldmerken op
  * één pagina geen dubbele id's in het document zetten.
  */
-const EDGE = "var(--color-steel-line)";
+const EDGE = "var(--color-ink)";
 
 export function LogoMark({
   className,
@@ -62,7 +62,7 @@ export function LogoMark({
       className={cn("shrink-0", className)}
     >
       <defs>
-        {/* Chroom: hooglicht, donkere band, hooglicht — over het hele merk. */}
+        {/* Messing: donker, hooglicht, terug naar donker — over het hele merk. */}
         <linearGradient
           id={`${markId}-metal`}
           gradientUnits="userSpaceOnUse"
@@ -71,11 +71,11 @@ export function LogoMark({
           x2="150"
           y2="178"
         >
-          <stop offset="0" stopColor="var(--color-steel)" />
-          <stop offset="0.25" stopColor="var(--color-steel-hi)" />
-          <stop offset="0.5" stopColor="var(--color-steel-low)" />
-          <stop offset="0.75" stopColor="var(--color-steel-hi)" />
-          <stop offset="1" stopColor="var(--color-steel)" />
+          <stop offset="0" stopColor="var(--color-brass-ink)" />
+          <stop offset="0.25" stopColor="var(--color-brass)" />
+          <stop offset="0.5" stopColor="var(--color-brass-soft)" />
+          <stop offset="0.75" stopColor="var(--color-brass)" />
+          <stop offset="1" stopColor="var(--color-brass-ink)" />
         </linearGradient>
         <linearGradient
           id={`${markId}-azure`}
@@ -172,11 +172,12 @@ export function LogoMark({
 }
 
 /**
- * Volledig logo: beeldmerk + woordmerk in kapitalen, zoals op het aangeleverde
- * kaartje. Het woordmerk is chroom (`.logo-wordmark`: verloop in de letters met
- * een dunne donkere rand, zodat het op 13 px leesbaar blijft). Daaronder staat
- * per taal de tagline met de zes diensten uit `lib/i18n/dict/common.ts`
- * (`logoTagline`), in kleine kapitalen met een azuren streep tussen de delen.
+ * Volledig logo: beeldmerk + woordmerk in kapitalen, in de huisstijl van de
+ * site. Het woordmerk is vlakke inkt (of papier op donker) in DM Sans 700: op
+ * 13 px is een verloop een waas, en de site gebruikt messing alleen als accent.
+ * Daaronder staat per taal de tagline met de zes diensten uit
+ * `lib/i18n/dict/common.ts` (`logoTagline`), in messing-kapitalen met de
+ * tracking van de eyebrow en een azuren streep tussen de delen.
  *
  * De tagline staat onder de hele lockup en niet in de tekstkolom: zes diensten
  * passen nooit onder het woordmerk. Zo kan hij op 320 px over de volle
@@ -212,23 +213,20 @@ export function Logo({
     <span className={cn("flex flex-col", className)}>
       <span className="flex items-center gap-3">
         <LogoMark size={markSize} markId={markId} />
-        <span className="flex flex-col leading-none">
-          <span
-            data-tone={tone}
-            className={cn(
-              "logo-wordmark font-brand text-[0.8125rem] font-bold tracking-[0.07em] uppercase",
-              tone === "paper" ? "text-paper" : "text-ink",
-            )}
-          >
-            Perfect House
-          </span>
+        <span
+          className={cn(
+            "font-brand text-[0.8125rem] font-bold tracking-[0.07em] uppercase",
+            tone === "paper" ? "text-paper" : "text-ink",
+          )}
+        >
+          Perfect House
         </span>
       </span>
       {showTagline && (
         <span
           className={cn(
-            "mt-2.5 flex flex-col gap-y-1 font-sans text-[0.5rem] font-medium tracking-[0.12em] uppercase",
-            tone === "paper" ? "text-paper/60" : "text-muted",
+            "mt-2.5 flex flex-col gap-y-1 font-sans text-[0.5rem] font-medium tracking-[0.18em] uppercase",
+            tone === "paper" ? "text-brass-soft" : "text-brass-ink",
           )}
         >
           {rows.map((row) => (

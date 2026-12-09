@@ -120,6 +120,14 @@ staat dat alle foto's eigen opnames zijn, en dat moet kloppen. Zet bij gegeneree
 een onderschrift of alt-tekst die het als sfeerbeeld benoemt ("Sfeerbeeld · …"), nooit
 "eigen werk". Voeg nooit zomaar een stockfoto toe.
 
+**De nieuwste werkfoto's van de klant** (december 2026) staan in
+`public/images/werk/`: negentien foto's uit het WhatsApp-archief, gedraaid en op
+1600 px gebracht, met een kopie in `plesk-site/images/werk/`. Ze staan op
+`/projecten` in de sectie "Meer werk in beeld" (2/3/4 tegels per rij, 4:3). De
+lijst en de alt-tekst per taal staan in `lib/werk-photos.ts`, de sectiekop in
+`lib/i18n/dict/projects.ts` (`werk`). Een AI-beeld en een schermafbeelding uit
+die map zijn niet gebruikt; de rest is eigen werk.
+
 Op het profiel staan circa 118 foto's, waarvan de meeste van bezoekers en de 360-tour
 zijn. De eigen werkfoto's zijn op te halen via de fotogalerij: open de place-pagina in
 de previewbrowser, klik de fotogalerij open en lees de `gps-cs-s`-URL's uit
@@ -205,21 +213,21 @@ vangnet-timer. Zo blijft de pagina leesbaar als JS niet laadt.
 
 - **Versies**: Next 16.4.6, React 19.3.1, Prisma **6.19.3** (Prisma 8 RC is onstabiel),
   `next-auth@beta` 5, Tailwind 4 (CSS-first `@theme` in `app/globals.css`).
-- **Tokens**: inkt `#1a1d21`, papier `#f6f4f0`, messing `#b8924a`, `brass-ink #8a6b2f`, azuur `#2f8fd6` (ramen in het logo)
-  (nodig voor AA-contrast op papier), staal `#c6d0d9`, `steel-hi #f2f6f9`,
-  `steel-low #8c97a2` en `steel-line #262c33` (het metaal van het logo),
-  `azure-light #3d9ade` / `azure-deep #1b6398` (ramen), muted `#5c6167`. Gebruik de tokens/klassen
-  (`container-page`, `eyebrow`, `link-underline`), geen losse hexwaarden.
+- **Tokens**: inkt `#1a1d21`, papier `#f6f4f0`, messing `#b8924a`, `brass-ink #8a6b2f`
+  (messing dat AA haalt op papier), azuur `#2f8fd6` en `azure-light #3d9ade` /
+  `azure-deep #1b6398` voor de ramen van het logo, muted `#5c6167`. Gebruik de
+  tokens/klassen (`container-page`, `eyebrow`, `link-underline`), geen losse hexwaarden.
 - **Stijlsysteem** (naar de taste-skill, zie `## Testen`): één knopvorm uit
   `components/ui/button.tsx` — hover 1 px omhoog, `active:scale-[0.96]`; kaarten uit
   `components/ui/card.tsx` tillen 2 px en hun foto zoomt naar 1.03; typeschaal
   h1 ≤ 72 px, h2 ≤ 48 px, kaarttekst 15 px, labels ≥ 12 px; sectiepadding op de
   4-punts schaal (`sm/md/lg` in `components/ui/section.tsx`). Kleine tekst niet
   lichter dan `text-paper/65` op donker en `text-muted` op papier.
-- **Logo**: het huis van gereedschap van het visitekaartje, getekend als chroom
-  met een donkere omtrek (`components/brand/logo.tsx`, viewBox 200 × 174). Elk
-  element heeft twee lagen: een verloopvulling (`--color-steel` →
-  `--color-steel-hi` → `--color-steel-low`) en een omtrek `--color-steel-line`.
+- **Logo**: het huis van gereedschap van het visitekaartje, getekend in messing
+  met een antraciete omtrek (`components/brand/logo.tsx`, viewBox 200 × 174). Elk
+  element heeft twee lagen: een messing verloopvulling
+  (`--color-brass-ink` → `--color-brass` → `--color-brass-soft`) en een omtrek
+  `--color-ink`.
   Die omtrek is nodig: zonder donkere rand wordt het metaal op 30 px een waas.
   Dak en muren zijn 9 dik en symmetrisch om x = 100, met een overstekend dak
   waarvan de einden loodrecht zijn afgesneden. De moersleutel is de onderkant van
@@ -232,16 +240,16 @@ vangnet-timer. Zo blijft de pagina leesbaar als JS niet laadt.
   `--color-azure-deep`); de azuren zwaai loopt achter het huis langs. De
   verloop-id's krijgen via `markId` een suffix per plek (header, footer, login,
   beheer), zodat twee beeldmerken op één pagina geen dubbele id's geven.
-  Woordmerk in kapitalen (`PERFECT HOUSE`, DM Sans 700, 13 px / 0,07em) in
-  chroom: `.logo-wordmark` zet hetzelfde metaalverloop in de letters, met een
-  donkere rand van 0,45 px en `data-tone` voor de donkere variant. Die rand houdt
-  de letters leesbaar op 13 px; zonder verloop valt de tekst terug op `tone`.
+  Woordmerk in kapitalen (`PERFECT HOUSE`, DM Sans 700, 13 px / 0,07em), vlak in
+  `--color-ink` op papier en `--color-paper` op donker. Geen verloop in de letters:
+  op 13 px wordt dat een waas, en de site gebruikt messing alleen als accent.
   Daaronder per taal de tagline uit `lib/i18n/dict/common.ts` (`logoTagline`,
-  8 px / 0,12em) met de zes diensten van het kaartje, in vaste rijen van drie met
-  een azuren streep van 6 px ertussen. De tagline staat onder de hele lockup en
+  8 px / 0,18em, `--color-brass-ink` op papier en `--color-brass-soft` op donker)
+  met de zes diensten van het kaartje, in vaste rijen van drie met een azuren
+  streep ertussen. De tagline staat onder de hele lockup en
   niet in de tekstkolom: zes diensten passen nooit onder het woordmerk, en zo
   loopt hij op 320 px in twee vaste regels door. Header: 42 px merk, 36 px zodra
-  er gescrold is; het woordmerk volgt `tone`, dus chroom op papier en chroom op
+  er gescrold is; het woordmerk volgt `tone`, dus inkt op papier en papier op
   donker. De momentopname in `plesk-site/` is hier met de hand bijgewerkt, omdat
   `npm run snapshot` een database vraagt; een echte build vervangt die bestanden
   weer.
