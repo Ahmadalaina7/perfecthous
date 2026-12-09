@@ -104,14 +104,20 @@
     color: var(--color-ink);
   }
 
-  img, video {
+  img:not(.logo-image), video {
     max-width: 100%;
     height: auto;
     /* Haarscherpe rand, zodat een foto niet op het papier lijkt te zweven.
        Bewust puur zwart met lage dekking: een getinte rand neemt de
-       ondergrond over en leest als vuil langs de foto. */
+       ondergrond over en leest als vuil langs de foto. Het logo is geen foto
+       en houdt geen rand: daar loopt de rand dwars door de transparante
+       achtergrond van het merk. */
     outline: 1px solid oklch(0 0 0 / 0.1);
     outline-offset: -1px;
+  }
+
+  .logo-image {
+    outline: none;
   }
 
   /* Voorkom dat ankers onder de sticky header verdwijnen */
@@ -128,9 +134,9 @@
     --font-sans: "Noto Naskh Arabic", "Geeza Pro", "Segoe UI", "Tahoma", sans-serif;
   }
 
-  /* Het merkwoord is Latijns en houdt zijn eigen tracking; Arabische tekst
-     niet. Vandaar de uitzondering voor .font-brand. */
-  :lang(ar) *:not(.font-brand) { letter-spacing: normal !important; }
+  /* Arabische tekst houdt geen letter-spacing: dat breekt de verbonden
+     letters visueel. */
+  :lang(ar) * { letter-spacing: normal !important; }
 
   :lang(ar) h1,
   :lang(ar) h2,
@@ -172,18 +178,6 @@
   }
 
   .eyebrow--plain::before { display: none; }
-
-  /* Merkwoord van het logo: de display-serif van de koppen (Playfair Display),
-     zodat het logo dezelfde letter als de site gebruikt. Vast Latijns, ook op
-     de Arabische pagina's: daar zet :lang(ar) --font-display op een Arabische
-     stack, dus hier staat bewust --font-playfair. */
-  .font-brand {
-    font-family: var(--font-playfair), "Playfair Display", Georgia, serif;
-    font-size: 1.22rem;
-    font-weight: 500;
-    line-height: 1;
-    letter-spacing: 0;
-  }
 
   .hero-enter > * {
     animation: enter-rise 720ms var(--ease-out-quint) both;

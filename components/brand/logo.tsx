@@ -7,8 +7,8 @@ const SERVICES_PER_ROW = 3;
 
 /** Het merk van het visitekaartje, één beeld met transparante achtergrond. */
 const LOGO_SRC = "/images/logo/perfect-house.webp";
-const LOGO_WIDTH = 778;
-const LOGO_HEIGHT = 180;
+const LOGO_WIDTH = 814;
+const LOGO_HEIGHT = 216;
 
 function rowsOf<T>(items: T[], size: number): T[][] {
   const rows: T[][] = [];
@@ -69,7 +69,7 @@ export function Logo({
         height={LOGO_HEIGHT}
         priority={priority}
         style={{ height: markSize, width: "auto" }}
-        className="shrink-0"
+        className="logo-image shrink-0"
       />
       {showTagline && (
         <span
