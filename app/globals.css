@@ -14,9 +14,6 @@
   --color-paper-line: #e2ddd3;   /* haarlijnen op licht */
   --color-brass: #b8924a;        /* accent: alleen lijnen, cijfers, details */
   --color-brass-soft: #d9c093;
-  --color-azure: #2f8fd6;         /* de ramen in het beeldmerk; enige kleur in het logo */
-  --color-azure-light: #3d9ade;    /* ramen: bovenzijde */
-  --color-azure-deep: #1b6398;     /* ramen: onderzijde */
   --color-brass-ink: #8a6b2f;    /* accent dat AA haalt op licht vlak */
   --color-muted: #5c6167;        /* bodytekst op licht (AA) */
   --color-muted-dark: #a9adaf;   /* bodytekst op donker (AA) */

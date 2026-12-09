@@ -24,8 +24,9 @@ function rowsOf<T>(items: T[], size: number): T[][] {
  *
  * Ontwerpregels die hieronder vastliggen:
  *
- * - Eén hairline van 6 eenheden (≈ 1,3 px op 42 px) in `--color-brass`. Geen
- *   verloop en geen tweede kleur: messing is op deze site een accent.
+ * - Eén hairline van 8 eenheden (≈ 1,7 px op 42 px, 1,2 px op 30 px) in
+ *   `--color-brass`. Geen verloop en geen tweede kleur: messing is op deze site
+ *   een accent. Dunner dan dit verdwijnt de lijn op 30 px in het papier.
  * - De letters staan in `currentColor`, dus ze volgen het vlak: inkt op papier,
  *   papier op donker. Daarom hoeft het merk geen eigen kleur te weten.
  * - De letters zijn Latijns en houden Playfair, ook op /ar: `--font-playfair`
@@ -54,12 +55,12 @@ export function LogoMark({
       <path
         d="M22 86 L100 26 L178 86 L178 158 L22 158 Z"
         stroke="var(--color-brass)"
-        strokeWidth={6}
+        strokeWidth={8}
         strokeLinejoin="miter"
       />
       <text
         x="100"
-        y="132"
+        y="126"
         textAnchor="middle"
         fill="currentColor"
         style={{

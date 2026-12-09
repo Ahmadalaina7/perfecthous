@@ -219,8 +219,7 @@ vangnet-timer. Zo blijft de pagina leesbaar als JS niet laadt.
 - **Versies**: Next 16.4.6, React 19.3.1, Prisma **6.19.3** (Prisma 8 RC is onstabiel),
   `next-auth@beta` 5, Tailwind 4 (CSS-first `@theme` in `app/globals.css`).
 - **Tokens**: inkt `#1a1d21`, papier `#f6f4f0`, messing `#b8924a`, `brass-ink #8a6b2f`
-  (messing dat AA haalt op papier), azuur `#2f8fd6` en `azure-light #3d9ade` /
-  `azure-deep #1b6398` voor de ramen van het logo, muted `#5c6167`. Gebruik de
+  (messing dat AA haalt op papier), muted `#5c6167`. Gebruik de
   tokens/klassen (`container-page`, `eyebrow`, `link-underline`), geen losse hexwaarden.
 - **Stijlsysteem** (naar de taste-skill, zie `## Testen`): één knopvorm uit
   `components/ui/button.tsx` — hover 1 px omhoog, `active:scale-[0.96]`; kaarten uit
