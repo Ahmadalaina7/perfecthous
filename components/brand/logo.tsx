@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -132,8 +133,8 @@ export function LogoMark({
       <path d="M18 44 L54 28" stroke={EDGE} strokeWidth={22} strokeLinecap="round" />
       <path d="M18 44 L54 28" stroke={metal} strokeWidth={18} strokeLinecap="round" />
       <g stroke={EDGE} strokeWidth={1.6} strokeLinecap="round">
-        <path d="M24.5 44.5 L28.5 34.5" />
-        <path d="M32 41.2 L36 31.2" />
+        <path d="M25.5 44 L28 38" />
+        <path d="M33 40.6 L35.5 34.6" />
       </g>
       <path d="M52 38 L62 50" stroke={EDGE} strokeWidth={8} strokeLinecap="round" />
       <path d="M52 38 L62 50" stroke={metal} strokeWidth={4} strokeLinecap="round" />
@@ -154,22 +155,24 @@ export function LogoMark({
         strokeWidth={2}
         strokeLinejoin="round"
       />
-      <path d="M159 60 L149 94" stroke={EDGE} strokeWidth={1.6} strokeLinecap="round" />
+      <path d="M160 58 L152 78" stroke={EDGE} strokeWidth={1.6} strokeLinecap="round" />
     </svg>
   );
 }
 
 /**
  * Volledig logo: beeldmerk + woordmerk in kapitalen, zoals op het aangeleverde
- * logo. Woordmerk in DM Sans, vet en met ruime letterafstand; daaronder de
- * tagline in dezelfde kapitalen, kleiner en met meer spatiëring. De delen van de
- * tagline staan van elkaar met een azuren streep, net als op het kaartje.
+ * kaartje. Het woordmerk is chroom (`.logo-wordmark`: verloop in de letters met
+ * een dunne donkere rand, zodat het op 13 px leesbaar blijft). Daaronder staat
+ * per taal de tagline met de zes diensten uit `lib/i18n/dict/common.ts`
+ * (`logoTagline`), in kleine kapitalen met een azuren streep tussen de delen.
  *
- * Het woordmerk blijft vlakke tekst: op 13 px is een chroomverloop niet meer dan
- * een grijze waas en het haalt de leesbaarheid onderuit. Het is echte tekst (geen
- * pad), dus het blijft scherp, staat in de toegankelijke naam en kan per taal
- * verschillen. De tagline komt uit `lib/i18n/dict/common.ts` (`logoTagline`) en
- * gebruikt `|` als scheiding.
+ * De tagline staat onder de hele lockup en niet in de tekstkolom: zes diensten
+ * passen nooit onder het woordmerk. Zo kan hij op 320 px over de volle
+ * footerbreedte in twee regels doorlopen en blijft hij leesbaar.
+ *
+ * Het woordmerk is echte tekst (geen pad), dus het blijft scherp, staat in de
+ * toegankelijke naam en kan per taal verschillen.
  */
 export function Logo({
   tone = "ink",
@@ -177,7 +180,7 @@ export function Logo({
   markSize = 40,
   markId,
   showTagline = true,
-  tagline = "Bouw | Installatie",
+  tagline = "Schilderwerk | Stucwerk | Tegelwerk | Gibswerk | Elektrawerk | Reparatie",
 }: {
   tone?: "ink" | "paper";
   className?: string;
@@ -188,41 +191,52 @@ export function Logo({
   /** Regel onder het woordmerk; volgt de taal van de pagina. */
   tagline?: string;
 }) {
-  const parts = tagline.split("|").map((part) => part.trim());
+  const parts = tagline
+    .split("|")
+    .map((part) => part.trim())
+    .filter(Boolean);
+
   return (
-    <span className={cn("flex items-center gap-3", className)}>
-      <LogoMark size={markSize} markId={markId} />
-      <span className="flex flex-col leading-none">
-        <span
-          className={cn(
-            "font-brand text-[0.8125rem] font-bold tracking-[0.07em] uppercase",
-            tone === "paper" ? "text-paper" : "text-ink",
-          )}
-        >
-          Perfect House
-        </span>
-        {showTagline && (
+    <span className={cn("flex flex-col", className)}>
+      <span className="flex items-center gap-3">
+        <LogoMark size={markSize} markId={markId} />
+        <span className="flex flex-col leading-none">
           <span
+            data-tone={tone}
             className={cn(
-              "mt-1.5 font-sans text-[0.5625rem] font-medium tracking-[0.22em] whitespace-nowrap uppercase",
-              tone === "paper" ? "text-paper/60" : "text-muted",
+              "logo-wordmark font-brand text-[0.8125rem] font-bold tracking-[0.07em] uppercase",
+              tone === "paper" ? "text-paper" : "text-ink",
             )}
           >
-            {parts.map((part, index) => (
-              <span key={part}>
-                {index > 0 && (
-                  <>
-                    <span aria-hidden className="mx-1.5 text-azure">
-                      |
-                    </span>{" "}
-                  </>
-                )}
-                {part}
-              </span>
-            ))}
+            Perfect House
           </span>
-        )}
+        </span>
       </span>
+      {showTagline && (
+        <span
+          className={cn(
+            "mt-2.5 flex flex-col gap-y-1 font-sans text-[0.5rem] font-medium tracking-[0.12em] uppercase",
+            tone === "paper" ? "text-paper/60" : "text-muted",
+          )}
+        >
+          {[parts.slice(0, 3), parts.slice(3)].map((row) =>
+            row.length ? (
+              <span key={row.join()} className="whitespace-nowrap">
+                {row.map((part, index) => (
+                  <Fragment key={part}>
+                    {index > 0 && (
+                      <span aria-hidden className="mx-1.5 text-azure">
+                        |
+                      </span>
+                    )}
+                    {part}
+                  </Fragment>
+                ))}
+              </span>
+            ) : null,
+          )}
+        </span>
+      )}
     </span>
   );
 }

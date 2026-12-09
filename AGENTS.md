@@ -232,14 +232,19 @@ vangnet-timer. Zo blijft de pagina leesbaar als JS niet laadt.
   `--color-azure-deep`); de azuren zwaai loopt achter het huis langs. De
   verloop-id's krijgen via `markId` een suffix per plek (header, footer, login,
   beheer), zodat twee beeldmerken op één pagina geen dubbele id's geven.
-  Woordmerk in kapitalen (`PERFECT HOUSE`, DM Sans 700, 13 px / 0,07em, vlak: op
-  13 px wordt chroom een grijze waas) met daaronder per taal de tagline uit
-  `lib/i18n/dict/common.ts` (`logoTagline`, 9 px / 0,22em, `whitespace-nowrap`),
-  met een azuren streep tussen de delen (`Bouw | Installatie`). Header: 42 px
-  merk, 36 px zodra er gescrold is; het woordmerk volgt `tone`, dus inkt op papier
-  en papier op donker. De momentopname in `plesk-site/` is hier met de hand
-  bijgewerkt, omdat `npm run snapshot` een database vraagt; een echte build
-  vervangt die bestanden weer.
+  Woordmerk in kapitalen (`PERFECT HOUSE`, DM Sans 700, 13 px / 0,07em) in
+  chroom: `.logo-wordmark` zet hetzelfde metaalverloop in de letters, met een
+  donkere rand van 0,45 px en `data-tone` voor de donkere variant. Die rand houdt
+  de letters leesbaar op 13 px; zonder verloop valt de tekst terug op `tone`.
+  Daaronder per taal de tagline uit `lib/i18n/dict/common.ts` (`logoTagline`,
+  8 px / 0,12em) met de zes diensten van het kaartje, in vaste rijen van drie met
+  een azuren streep van 6 px ertussen. De tagline staat onder de hele lockup en
+  niet in de tekstkolom: zes diensten passen nooit onder het woordmerk, en zo
+  loopt hij op 320 px in twee vaste regels door. Header: 42 px merk, 36 px zodra
+  er gescrold is; het woordmerk volgt `tone`, dus chroom op papier en chroom op
+  donker. De momentopname in `plesk-site/` is hier met de hand bijgewerkt, omdat
+  `npm run snapshot` een database vraagt; een echte build vervangt die bestanden
+  weer.
 - **Fonts** self-hosted via `next/font/local` in `app/fonts/`;   `fontClassName(locale)` kiest voor Arabisch een Arabische stack. DM Sans is
   variabel 400–600 met daarnaast een losse 700 (`dm-sans-700-*`): zonder die
   losse face valt `font-bold` terug op 600 en wordt het logo-woordmerk niet vet. In `app/globals.css` staan RTL-overrides
