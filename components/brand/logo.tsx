@@ -29,12 +29,12 @@ const EDGE = "var(--color-steel-line)";
 export function LogoMark({
   className,
   size = 40,
-  markId = "ph-logo",
+  markId,
 }: {
   className?: string;
   size?: number;
-  /** Suffix voor de verloop-id's; per plek op de pagina uniek houden. */
-  markId?: string;
+  /** Suffix voor de verloop-id's; verplicht, zodat elk merk unieke id's heeft. */
+  markId: string;
 }) {
   const metal = `url(#${markId}-metal)`;
   const window = `url(#${markId}-azure)`;
@@ -175,14 +175,15 @@ export function Logo({
   tone = "ink",
   className,
   markSize = 40,
-  markId = "ph-logo",
+  markId,
   showTagline = true,
   tagline = "Bouw | Installatie",
 }: {
   tone?: "ink" | "paper";
   className?: string;
   markSize?: number;
-  markId?: string;
+  /** Suffix voor de verloop-id's; verplicht, zodat elk merk unieke id's heeft. */
+  markId: string;
   showTagline?: boolean;
   /** Regel onder het woordmerk; volgt de taal van de pagina. */
   tagline?: string;

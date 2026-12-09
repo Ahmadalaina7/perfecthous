@@ -237,9 +237,12 @@ vangnet-timer. Zo blijft de pagina leesbaar als JS niet laadt.
   `lib/i18n/dict/common.ts` (`logoTagline`, 9 px / 0,22em, `whitespace-nowrap`),
   met een azuren streep tussen de delen (`Bouw | Installatie`). Header: 42 px
   merk, 36 px zodra er gescrold is; het woordmerk volgt `tone`, dus inkt op papier
-  en papier op donker.
-- **Fonts** self-hosted via `next/font/local` in `app/fonts/`;   `fontClassName(locale)`
-  kiest voor Arabisch een Arabische stack. In `app/globals.css` staan RTL-overrides
+  en papier op donker. De momentopname in `plesk-site/` is hier met de hand
+  bijgewerkt, omdat `npm run snapshot` een database vraagt; een echte build
+  vervangt die bestanden weer.
+- **Fonts** self-hosted via `next/font/local` in `app/fonts/`;   `fontClassName(locale)` kiest voor Arabisch een Arabische stack. DM Sans is
+  variabel 400–600 met daarnaast een losse 700 (`dm-sans-700-*`): zonder die
+  losse face valt `font-bold` terug op 600 en wordt het logo-woordmerk niet vet. In `app/globals.css` staan RTL-overrides
   (`letter-spacing: normal` voor Arabisch, spiegelende randen en iconen via `rtl:`).
   Het logo-woordmerk is Latijns en houdt via `.font-brand` zijn eigen font én
   tracking, ook op `/ar`; die selector is daarom uitgezonderd van de

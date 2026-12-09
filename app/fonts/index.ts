@@ -2,7 +2,9 @@ import localFont from "next/font/local";
 
 /**
  * Zelf gehoste lettertypen (geen externe font-CDN): sneller en AVG-vriendelijk.
- * Beide families worden als variabele font geladen, dus elk gewicht in één bestand.
+ * Playfair is één variabel bestand (400–600). DM Sans heeft daarnaast een losse
+ * 700: de variabele versie stopt bij 600, waardoor `font-bold` op het logo-
+ * woordmerk anders geen echt vet opleverde.
  *
  * Staat hier en niet in het root-layout omdat er twee root-layouts zijn: de
  * publieke site (met per taal `lang` en `dir`) en het beheerpaneel.
@@ -22,6 +24,8 @@ const dmSans = localFont({
   src: [
     { path: "./dm-sans-400_600-latin.woff2", weight: "400 600", style: "normal" },
     { path: "./dm-sans-400_600-latin-ext.woff2", weight: "400 600", style: "normal" },
+    { path: "./dm-sans-700-latin.woff2", weight: "700", style: "normal" },
+    { path: "./dm-sans-700-latin-ext.woff2", weight: "700", style: "normal" },
   ],
   variable: "--font-dm-sans",
   display: "swap",
